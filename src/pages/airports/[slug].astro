@@ -1,0 +1,120 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import AirportLink from '../../components/AirportLink.astro';
+import TestRecord from '../../components/TestRecord.astro';
+import Sources from '../../components/Sources.astro';
+import { getAirports, classify, toRows, entryPrices, type Airport } from '../../lib/airports.ts';
+import { cycleLabel, monthlyEquivalent, costPerGB, yuan, gb, thirdPartyLabel, supportLabel, type PlanRow } from '../../lib/calc.ts';
+import { formatDate } from '../../data/site.ts';
+
+export async function getStaticPaths() {
+  return (await getAirports()).map((a) => ({ params: { slug: a.id }, props: { airport: a } }));
+}
+const { airport } = Astro.props as { airport: Airport };
+const a = airport.data;
+const { Content } = await render(airport);
+const tests = (await getCollection('tests', (t) => t.data.airport === airport.id)).sort((x, y) => y.data.sortDate.localeCompare(x.data.sortDate));
+const rows = toRows([airport]);
+const entry = entryPrices(airport);
+const ss = a.ss.status === 'confirmed';
+const kinds = { cycle: '周期套餐', yearpack: '年付小包', datapack: '一次性流量包', dedicated: '独享 / 定制' };
+const tiers = a.plans.map((t) => ({ t, rows: rows.filter((r) => r.tier === `${airport.id}:${t.id}`) }));
+const cell = (r: PlanRow) => {
+  const eq = monthlyEquivalent(r.price, r.cycle);
+  const c = costPerGB(r);
+  return { eq: r.cycle === 'month' || eq === null ? '' : `折合每月 ${yuan(eq)}`, c: c === null ? '' : `¥${c.toFixed(3)}/GB` };
+};
+const title = `${a.name}机场研究：套餐价格、${ss ? 'Shadowsocks ' : '协议'}与订阅条件`;
+const description = `${a.name}研究档案：${classify(a)}${entry.month ? `，月付 ${yuan(entry.month.price)} 起（${gb(entry.month.monthlyTrafficGB)}）` : ''}。整理套餐流量、线路、订阅获取条件、适合人群、主要限制与资料来源。`;
+const others = (await getAirports()).filter((x) => x.id !== airport.id && x.data.ss.status === a.ss.status).slice(0, 3);
+---
+
+<Page
+  title={title}
+  description={description}
+  h1={`${a.name}${a.nameEn && a.nameEn !== a.name ? `（${a.nameEn}）` : ''}研究档案`}
+  kicker="机场研究"
+  standfirst={a.intro}
+  isArticle
+  published={a.datePublished}
+  modified={a.dateModified}
+  crumbs={[{ name: '首页', href: '/' }, { name: '机场研究', href: '/airports/' }, { name: a.name, href: `/airports/${airport.id}/` }]}
+  toc={[['why', '为什么纳入研究'], ['protocol', 'SS 与 SSR 支持'], ['plans', '套餐与流量'], ['lines', '线路与节点'], ['subscription', '订阅与客户端'], ['fit', '适合与限制'], ['analysis', '编辑分析'], ['tests', '测试记录'], ['before', '购买前注意'], ['verdict', '研究结论'], ['sources', '资料来源']]}
+  related={[...others.map((x) => ({ href: `/airports/${x.id}/`, label: `${x.data.name}研究档案` })), { href: '/compare/', label: '套餐横向比较' }]}
+>
+  <p><span class="tag">{classify(a)}</span><span class="tag">编辑顺序第 {a.order} 位（站长指定）</span>{a.founded && <span class="tag">资料记载成立：{a.founded}</span>}</p>
+  <p><AirportLink airport={airport} />　<span class="fine">通过推广链接注册购买，站长可能获得收益。</span></p>
+
+  <h2 id="why">为什么将它纳入年度研究？</h2>
+  <p>{a.whyIncluded}</p>
+
+  <h2 id="protocol">Shadowsocks 与 ShadowsocksR 支持</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th scope="col">协议</th><th scope="col">状态</th><th scope="col">依据</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Shadowsocks</th><td>{supportLabel[a.ss.status]}</td><td>{a.ss.evidence}</td></tr>
+      <tr><th scope="row">ShadowsocksR</th><td>{supportLabel[a.ssr.status]}</td><td>{a.ssr.evidence}</td></tr>
+    </tbody>
+  </table></div>
+  <p>资料列明的其他协议：{a.otherProtocols.join('、') || '无'}。{ss ? '资料没有给出 Shadowsocks 的加密方式、插件，也没有说明哪些节点是 SS 节点，旧客户端用户应先确认。' : '它不应被当作 Shadowsocks 或 SSR 机场购买。'}</p>
+
+  <h2 id="plans">套餐价格与流量</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th scope="col">套餐</th><th scope="col">流量</th><th scope="col">各付款周期实付价</th></tr></thead>
+    <tbody>
+      {tiers.map(({ t, rows }) => (
+        <tr>
+          <th scope="row">{t.name}<br /><span class="fine">{kinds[t.kind]}{t.note && ` · ${t.note}`}</span></th>
+          <td>{t.totalTrafficGB ? `一次性 ${gb(t.totalTrafficGB)}` : t.monthlyTrafficGB ? `${gb(t.monthlyTrafficGB)}/月` : '按需定制'}</td>
+          <td>{rows.map((r) => { const x = cell(r); return <div>{cycleLabel[r.cycle]} {yuan(r.price)} <span class="fine">{[x.eq, x.c].filter(Boolean).join('，')}</span></div>; })}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+  {a.planNotes.length > 0 && <><p>长周期说明（资料原文，未给出实付价的周期不折算）：</p><ul>{a.planNotes.map((n) => <li>{n}</li>)}</ul></>}
+  {a.trafficRules.length > 0 && <><h3>流量规则</h3><ul>{a.trafficRules.map((n) => <li>{n}</li>)}</ul></>}
+  <h3>优惠码</h3>
+  {a.coupons.length ? <ul>{a.coupons.map((c) => <li><code>{c.code}</code>：{c.note}</li>)}</ul> : <p>资料未提供优惠码。</p>}
+  <p class="fine">价格版本 {formatDate(a.sourceVerifiedAt)}。每 GB 成本未计优惠码，以结算页实付金额为准。</p>
+
+  <h2 id="lines">线路与节点资料</h2>
+  <dl class="facts">
+    <div><dt>节点地区</dt><dd>{a.nodes.regions || '资料未提供'}</dd></div>
+    <div><dt>分地区节点数</dt><dd>{a.nodes.detail || '资料未提供'}</dd></div>
+    <div><dt>线路类型</dt><dd>{a.lineTypes || '资料未提供'}</dd></div>
+  </dl>
+  <p class="fine">线路类型为服务商标注，本站无法独立验证。</p>
+
+  <h2 id="subscription">订阅获取条件与客户端</h2>
+  <p><strong>第三方订阅：{thirdPartyLabel[a.thirdParty]}。</strong>{a.subscriptionCondition}</p>
+  <dl class="facts">
+    <div><dt>官方客户端支持系统</dt><dd>{a.platforms || '资料未提供'}</dd></div>
+    <div><dt>设备数</dt><dd>{a.devices || '资料未提供'}</dd></div>
+  </dl>
+  <p class="fine">另需注意：2026 年 11 月 6 日的公告曾称暂停直接提供第三方订阅链接，详见<a href="/subscription/#notice">订阅政策说明</a>。订阅链接请勿外传。</p>
+  {a.service.length > 0 && <><h3>客服、退款与付款</h3><ul>{a.service.map((n) => <li>{n}</li>)}</ul></>}
+  {a.streaming.length > 0 && <><h3>流媒体与 AI（品牌说明及记录）</h3><ul>{a.streaming.map((n) => <li>{n}</li>)}</ul></>}
+
+  <h2 id="fit">适合谁，不适合谁</h2>
+  <div class="cols">
+    <div class="col"><h3>可能适合</h3><ul>{a.suitableFor.map((s) => <li>{s}</li>)}</ul></div>
+    <div class="col"><h3>可能不适合</h3><ul>{a.notSuitableFor.map((s) => <li>{s}</li>)}</ul></div>
+  </div>
+  <h3>已知限制与资料缺口</h3>
+  <ul>{a.limitations.map((s) => <li>{s}</li>)}</ul>
+
+  <h2 id="analysis">编辑分析</h2>
+  <Content />
+
+  <h2 id="tests">测试记录</h2>
+  {tests.length ? tests.map((t) => <TestRecord record={t} level={3} />) : <p>本站目前没有可引用的{a.name}测试记录，因此不对速度、稳定性或解锁情况下结论。</p>}
+
+  <h2 id="before">购买前注意事项</h2>
+  <ul>{[...a.precautions, '以官网结算页的价格、流量与优惠为最终依据', '先用小周期在自己的网络与常用时段验证'].map((s) => <li>{s}</li>)}</ul>
+
+  <div class="verdict" id="verdict"><p class="verdict-title">编辑研究结论</p><p>{a.conclusion}</p></div>
+  <p><AirportLink airport={airport} />　<a href="/compare/">与其他套餐比较</a></p>
+
+  <Sources items={[...a.sources, { label: `资料文件：${a.sourceFile}；本页最近更新 ${formatDate(a.dateModified)}` }]} />
+</Page>

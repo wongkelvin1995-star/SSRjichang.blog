@@ -1,0 +1,39 @@
+---
+import Page from '../../layouts/Page.astro';
+import RowsTable from '../../components/RowsTable.astro';
+import { getAirports, toRows, isSS } from '../../lib/airports.ts';
+import { highTraffic, dataPacks } from '../../lib/insights.ts';
+import { costPerGB } from '../../lib/calc.ts';
+const airports = await getAirports();
+const others = toRows(airports.filter((a) => !isSS(a)))
+  .filter((r) => r.cycle === 'month' && (r.monthlyTrafficGB ?? 0) >= 700 && r.price < 400)
+  .sort((a, b) => costPerGB(a)! - costPerGB(b)!);
+---
+
+<Page
+  title="大流量机场选择｜每月 700GB 以上套餐单价对照"
+  description="每月用量大时如何选机场：按资料列明协议分组对照 700GB 以上套餐的价格与每 GB 成本，说明独享定制与共享套餐的区别和注意事项。"
+  h1="大流量机场选择：单价之外要看什么"
+  kicker="大流量选择"
+  standfirst="只有当流量真的用得完，大档位的低单价才成立。先看自己上个月用了多少。"
+  isArticle
+  toc={[['need', '你需要大流量吗'], ['ss', 'SS 机场大档位'], ['other', '其他协议大档位'], ['pack', '流量包'], ['check', '购买前确认']]}
+  related={[{ href: '/budget/', label: '低预算选择' }, { href: '/compare/#cost-calculator', label: '成本计算器' }, { href: '/articles/why-cheap-is-not-value/', label: '文章：低价不等于高性价比' }]}
+>
+  <h2 id="need">你需要大流量吗</h2>
+  <p>假设高清视频每小时 2GB，每天两小时大约每月 120GB。700GB 以上通常对应多人共享、长时间高清观看或经常下载大文件。以上消耗是估算假设，请以实际记录为准。</p>
+  <h2 id="ss">资料列明 Shadowsocks 的 700GB 以上月付档</h2>
+  <RowsTable rows={highTraffic(airports)} label="SS 大流量档位" />
+  <h2 id="other">其他协议的 700GB 以上月付档</h2>
+  <p>以下机场资料未列出 SS，不满足 SS/SSR 需求；只在你的客户端支持其协议时参考。</p>
+  <RowsTable rows={others} label="其他协议大流量档位" />
+  <h2 id="pack">一次性流量包（SS）</h2>
+  <RowsTable rows={dataPacks(airports).slice(0, 6)} label="SS 一次性流量包" />
+  <h2 id="check">购买前确认</h2>
+  <ul>
+    <li>是否限速，单节点带宽上限是多少。</li>
+    <li>大流量档与低档看到的节点是否一样。</li>
+    <li>倍率：个别节点若按倍率扣流量，可用量会缩水。</li>
+    <li>独享定制套餐包含独立带宽或 IP，交付周期和退款条件另行确认。</li>
+  </ul>
+</Page>

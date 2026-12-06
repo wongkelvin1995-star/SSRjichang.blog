@@ -1,0 +1,25 @@
+---
+import Page from '../../layouts/Page.astro';
+import PlanData from '../../components/tools/PlanData.astro';
+import PlanTable from '../../components/tools/PlanTable.astro';
+import CompareTool from '../../components/tools/CompareTool.astro';
+import CostCalculator from '../../components/tools/CostCalculator.astro';
+---
+
+<Page
+  title="机场套餐价格对比｜月付、年付折算与每 GB 成本计算"
+  description="机场套餐横向比较工具：按预算、流量、付款周期和协议筛选，对比两至四个套餐，计算实付费用、折算月均价与每 GB 流量成本。"
+  h1="机场套餐价格对比与成本计算"
+  kicker="套餐对比"
+  wide
+  standfirst="三件工具：筛选表看全局，比较器看细节，计算器算你自己的账。"
+  toc={[['plan-table', '筛选表'], ['compare-tool', '横向比较'], ['cost-calculator', '成本计算'], ['my-plans', '录入自己的套餐'], ['read', '读表方法']]}
+  related={[{ href: '/budget/', label: '预算匹配器' }, { href: '/subscription/', label: '订阅条件' }, { href: '/articles/how-to-compare-price-and-traffic/', label: '文章：价格与流量怎么比' }]}
+>
+  <PlanTable />
+  <CompareTool />
+  <CostCalculator />
+  <PlanData />
+  <h2 id="read">读表方法</h2>
+  <p>月付价和年付折算价不是同一种承诺：前者随时可停，后者要先付一年。每 GB 成本假设流量全部用完；实际只用一半，单价就翻倍。独享定制类套餐包含独立带宽或 IP，不宜与共享套餐直接按单价比较。</p>
+</Page>

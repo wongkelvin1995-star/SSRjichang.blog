@@ -1,0 +1,45 @@
+---
+import Page from '../../layouts/Page.astro';
+import Dossier from '../../components/Dossier.astro';
+import RowsTable from '../../components/RowsTable.astro';
+import { getStats } from '../../lib/stats.ts';
+import { bestValuePerBrand, yearPacks, dataPacks } from '../../lib/insights.ts';
+const { ssList, airports } = await getStats();
+---
+
+<Page
+  title={`Shadowsocks 机场推荐 2026｜${ssList.length} 家 SS 机场套餐与限制`}
+  description={`资料列明支持 Shadowsocks 的 ${ssList.length} 家机场研究：套餐价格、每 GB 成本、订阅获取条件、适合人群与不利限制，附选购步骤。`}
+  h1="Shadowsocks 机场推荐：先看协议，再看套餐"
+  kicker="Shadowsocks 机场"
+  standfirst={`这里只收资料明确列出 Shadowsocks 的 ${ssList.length} 家。它们不因此支持 SSR。顺序由站长指定，属于“年度值得关注”，不是测速排名。`}
+  isArticle
+  toc={[['method', '怎样用这份名单'], ['price', '单价对照'], ['small', '年付小包与流量包'], ['list', '逐家研究档案'], ['notice', '购买注意']]}
+  related={[{ href: '/shadowsocks/', label: 'Shadowsocks 知识专题' }, { href: '/compare/', label: '套餐比较与成本计算' }, { href: '/articles/shadowsocks-airport-buying-guide-2026/', label: '文章：SS 机场选购指南' }, { href: '/ssr-airports/', label: 'SSR 兼容情况' }]}
+>
+  <h2 id="method">怎样使用这份名单</h2>
+  <p>机场概念很简单：服务商提供节点和流量额度，你用客户端连接。差别主要在四处：节点实际协议、套餐与流量、订阅能否导入你的软件、出问题时怎么处理。建议先排除协议或订阅条件不合适的，再比价格。</p>
+  <p>下面的“支持 Shadowsocks”来自站长提供资料的协议栏。资料普遍没有说明加密方式，也没有说明 SS 节点占多少，这两点请在购买前询问。</p>
+
+  <h2 id="price">单价对照：每家最低单价的月付档</h2>
+  <RowsTable rows={bestValuePerBrand(airports)} label="各家单价最低的月付档位" />
+
+  <h2 id="small">年付小包与一次性流量包</h2>
+  <h3>年付小包（总支出低到高）</h3>
+  <RowsTable rows={yearPacks(airports)} label="SS 机场年付小包" />
+  <h3>一次性流量包（单价低的前八）</h3>
+  <RowsTable rows={dataPacks(airports).slice(0, 8)} label="SS 机场一次性流量包" />
+  <p>一次性包“流量不过期”不代表服务永远存在，大额预付同样有风险。</p>
+
+  <h2 id="list">逐家研究档案</h2>
+  <p class="fine">按站长指定顺序排列。链接为推广链接。</p>
+  {ssList.map((a) => <Dossier airport={a} />)}
+
+  <h2 id="notice">购买之前</h2>
+  <ul>
+    <li>问清所选套餐里哪些节点是 Shadowsocks、使用什么加密方式。</li>
+    <li>需要第三方客户端时，付款前拿到客服的书面确认。</li>
+    <li>优惠码是否适用于你选的周期，以结算页实付为准。</li>
+    <li>先月付；没有月付档的服务，从总额最小的方案开始。</li>
+  </ul>
+</Page>

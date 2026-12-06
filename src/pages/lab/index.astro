@@ -1,0 +1,26 @@
+---
+import Page from '../../layouts/Page.astro';
+import TestRecord from '../../components/TestRecord.astro';
+import { getStats } from '../../lib/stats.ts';
+const { tests } = await getStats();
+const owner = tests.filter((t) => t.data.origin === 'owner');
+const vendor = tests.filter((t) => t.data.origin !== 'owner');
+---
+
+<Page
+  title="机场节点测试档案｜站长记录与品牌方数据分开收录"
+  description="机场节点延迟、测速与连通性记录档案：逐条标注测试时间、时区、网络条件、方法与限制，站长提供的记录与品牌方资料分开呈现。"
+  h1="网络测试档案"
+  kicker="真实测试"
+  standfirst="每一条记录只代表它标注的那个时间和环境。缺少的条件写“资料未提供”。本页数据均由他人提供，本站没有独立实测。"
+  toc={[['owner', '站长提供的记录'], ['vendor', '品牌方提供的记录'], ['pending', '待补充']]}
+  related={[{ href: '/research/', label: '研究方法与缺口' }, { href: '/articles/why-single-speedtest-misleads/', label: '为什么一次测速不够' }, { href: '/articles/understanding-node-latency/', label: '如何理解节点延迟' }]}
+>
+  <h2 id="owner">站长提供的记录（{owner.length} 条）</h2>
+  <p>注意：站长与所列机场存在推广链接关系。</p>
+  {owner.map((t) => <TestRecord record={t} level={3} />)}
+  <h2 id="vendor">机场品牌方提供的记录（{vendor.length} 条）</h2>
+  {vendor.map((t) => <TestRecord record={t} level={3} />)}
+  <h2 id="pending">待补充</h2>
+  <p>浪网 22:00–23:00 时段的节点实测数据尚未提供。全球云、Sogo云、星岛梦、光速云暂无任何记录。</p>
+</Page>

@@ -1,0 +1,62 @@
+---
+/** 专题长文版式：页首 + 正文 + 目录侧栏。 */
+import Base from './Base.astro';
+import { site, formatDate } from '../data/site.ts';
+import { articleLd, type Crumb } from '../lib/seo.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  kicker: string;
+  standfirst: string;
+  toc?: [id: string, label: string][];
+  related?: { href: string; label: string }[];
+  crumbs?: Crumb[];
+  isArticle?: boolean;
+  schema?: object[];
+  published?: string;
+  modified?: string;
+  /** 宽版：目录放在正文上方，给大表格留出整行宽度 */
+  wide?: boolean;
+}
+const p = Astro.props;
+const path = Astro.url.pathname;
+const crumbs = p.crumbs ?? [{ name: '首页', href: '/' }, { name: p.kicker, href: path }];
+const published = p.published ?? site.datePublished;
+const modified = p.modified ?? site.dateModified;
+const schema = [
+  ...(p.isArticle ? [articleLd({ headline: p.h1, description: p.description, path, published, modified })] : []),
+  ...(p.schema ?? []),
+];
+---
+
+<Base title={p.title} description={p.description} crumbs={crumbs} schema={schema} ogType={p.isArticle ? 'article' : 'website'} published={p.isArticle ? published : undefined} modified={p.isArticle ? modified : undefined}>
+  <article data-pagefind-body>
+    <header class="page-head wrap">
+      <p class="kicker">{p.kicker}</p>
+      <h1>{p.h1}</h1>
+      <p class="standfirst">{p.standfirst}</p>
+      <p class="byline">发布 <time datetime={published}>{formatDate(published)}</time>　最近更新 <time datetime={modified}>{formatDate(modified)}</time>　内容年度 {site.contentYear}</p>
+    </header>
+    <div class:list={['layout', 'wrap', { wide: p.wide }]}>
+      <div class="prose"><slot /></div>
+      <aside class="aside" data-pagefind-ignore>
+        <div class="sticky">
+          {p.toc && p.toc.length > 0 && (
+            <nav class="aside-block" aria-label="本页目录">
+              <p class="aside-title">本页目录</p>
+              <ul>{p.toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+            </nav>
+          )}
+          {p.related && (
+            <nav class="aside-block" aria-label="延伸阅读">
+              <p class="aside-title">延伸阅读</p>
+              <ul>{p.related.map((r) => <li><a href={r.href}>{r.label}</a></li>)}</ul>
+            </nav>
+          )}
+        </div>
+      </aside>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,46 @@
+---
+import type { Airport } from '../lib/airports.ts';
+import { classify, protocolList, entryPrices } from '../lib/airports.ts';
+import { monthlyEquivalent, supportLabel, thirdPartyLabel, yuan, gb } from '../lib/calc.ts';
+import { formatDate } from '../data/site.ts';
+import AirportLink from './AirportLink.astro';
+
+interface Props { airport: Airport }
+const { airport } = Astro.props;
+const a = airport.data;
+const entry = entryPrices(airport);
+---
+
+<article class="dossier" id={`dossier-${airport.id}`}>
+  <header class="dossier-head">
+    {a.logo && <img src={a.logo} alt={a.logoAlt || `${a.name} 品牌标识`} width="56" height="56" loading="lazy" />}
+    <div>
+      <h3 class="brand">{a.name}{a.nameEn && <small class="fine">　{a.nameEn}</small>}</h3>
+      <span class="tag">{classify(a)}</span>
+    </div>
+  </header>
+  <h4>为什么将它纳入年度研究？</h4>
+  <p>{a.whyIncluded}</p>
+  <h4>适合什么人？</h4>
+  <ul>{a.suitableFor.map((s) => <li>{s}</li>)}</ul>
+  <h4>有哪些限制？</h4>
+  <ul>{[...a.limitations, ...a.notSuitableFor.map((s) => `可能不适合：${s}`)].map((s) => <li>{s}</li>)}</ul>
+  <h4>核心资料</h4>
+  <dl class="facts">
+    <div><dt>最低月付套餐</dt><dd>{entry.month ? `${yuan(entry.month.price)}／${gb(entry.month.monthlyTrafficGB)}（${entry.month.plan}）` : '无普通月付档'}</dd></div>
+    <div><dt>年付折算月均价起</dt><dd>{entry.year ? `${yuan(monthlyEquivalent(entry.year.price, 'year'))}（年付 ${yuan(entry.year.price)}，${gb(entry.year.monthlyTrafficGB)}/月，${entry.year.plan}）` : '资料未列年付价'}</dd></div>
+    <div><dt>支持协议</dt><dd>{protocolList(a).join('、') || '资料未提供'}</dd></div>
+    <div><dt>Shadowsocks</dt><dd>{supportLabel[a.ss.status]}</dd></div>
+    <div><dt>ShadowsocksR</dt><dd>{supportLabel[a.ssr.status]}</dd></div>
+    <div><dt>线路类型</dt><dd>{a.lineTypes || '资料未提供'}</dd></div>
+    <div><dt>订阅获取条件</dt><dd>{thirdPartyLabel[a.thirdParty]}：{a.subscriptionCondition}</dd></div>
+    <div><dt>官方客户端支持</dt><dd>{a.platforms || '资料未提供'}</dd></div>
+  </dl>
+  <div class="verdict"><p class="verdict-title">研究结论</p><p>{a.conclusion}</p></div>
+  <div class="links">
+    <a href={`/airports/${airport.id}/`}>阅读完整品牌研究档案</a>
+    <a href={`/airports/${airport.id}/#plans`}>查看套餐价格</a>
+    <AirportLink airport={airport} />
+  </div>
+  <p class="fine">资料更新于 {formatDate(a.dateModified)}。{a.affiliate && '官网链接按推广链接处理。'}</p>
+</article>

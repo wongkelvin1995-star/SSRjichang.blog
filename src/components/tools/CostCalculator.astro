@@ -1,0 +1,60 @@
+---
+---
+
+<section class="tool" id="cost-calculator" data-pagefind-ignore>
+  <h2>套餐成本计算器</h2>
+  <p class="fine">计算实付费用、折算月均价、按额度和按实际用量的每 GB 成本。</p>
+  <form id="cost-form">
+    <div class="fields">
+      <label id="cost-pick-wrap">从已有套餐带入<select id="cost-pick"><option value="">手动填写</option></select></label>
+      <label>计费周期<select name="cycle"><option value="month">月付</option><option value="quarter">季付</option><option value="halfyear">半年付</option><option value="year">年付</option><option value="twoyear">两年付</option><option value="threeyear">三年付</option><option value="once">一次性流量包</option></select></label>
+      <label>该周期标价（元）<input name="price" type="number" min="0" step="0.01" inputmode="decimal" /></label>
+      <label>流量（GB；周期套餐填每月）<input name="traffic" type="number" min="0" step="1" inputmode="numeric" /></label>
+      <label>你预计每月实际使用（GB）<input name="used" type="number" min="0" step="1" inputmode="numeric" /></label>
+      <label>折扣（%，例如减 15% 填 15）<input name="pct" type="number" min="0" max="100" step="1" inputmode="numeric" /></label>
+      <label>立减金额（元）<input name="amt" type="number" min="0" step="0.01" inputmode="decimal" /></label>
+      <label>一次性包预计用几个月<input name="onceMonths" type="number" min="1" step="1" inputmode="numeric" /></label>
+    </div>
+  </form>
+  <div class="output" id="cost-out" aria-live="polite"><p class="fine">填写价格后显示结果。</p></div>
+</section>
+
+<script>
+  import { allRows, numberOrNull, CHANGED } from '../../lib/store.ts';
+  import { costBreakdown, yuan, gb, type Cycle } from '../../lib/calc.ts';
+  import { optionsHtml } from '../../lib/options.ts';
+
+  const form = document.getElementById('cost-form') as HTMLFormElement;
+  const pick = document.getElementById('cost-pick') as HTMLSelectElement;
+  const out = document.getElementById('cost-out')!;
+  const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+
+  function fillPick() {
+    pick.innerHTML = optionsHtml(allRows(), '手动填写');
+  }
+  function render() {
+    const f = new FormData(form);
+    const price = numberOrNull(f.get('price'));
+    if (price === null) { out.innerHTML = '<p class="fine">填写价格后显示结果。</p>'; return; }
+    const r = costBreakdown({
+      price, cycle: f.get('cycle') as Cycle, trafficGB: numberOrNull(f.get('traffic')) || null,
+      usedPerMonthGB: numberOrNull(f.get('used')), discountPercent: Math.min(100, numberOrNull(f.get('pct')) ?? 0),
+      discountAmount: numberOrNull(f.get('amt')) ?? 0, onceMonths: numberOrNull(f.get('onceMonths')),
+    });
+    const per = (n: number | null) => (n === null ? '—' : `¥${n.toFixed(3)}`);
+    const stat = (k: string, v: string) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+    out.innerHTML = `<dl class="stats">${stat('实际支付', yuan(r.paid))}${stat('折算月均', yuan(r.monthly))}${stat('周期总流量', gb(r.allotted))}${stat('按额度每 GB', per(r.perGB))}${stat('按实际用量每 GB', per(r.perUsedGB))}${stat('额度利用率', r.usageRate === null ? '—' : `${Math.round(r.usageRate * 100)}%`)}</dl>${r.usageRate !== null ? `<div class="bar" role="img" aria-label="额度利用率 ${Math.round(r.usageRate * 100)}%"><i style="width:${Math.round(r.usageRate * 100)}%"></i></div>` : ''}<p class="fine">计算假设流量按周期平均使用、未用部分不结转。请以服务商的重置与结转规则为准。</p>`;
+  }
+  pick.addEventListener('change', () => {
+    const r = allRows().find((x) => x.key === pick.value);
+    if (!r) return;
+    field('cycle').value = r.cycle;
+    field('price').value = String(r.price);
+    field('traffic').value = String((r.cycle === 'once' ? r.totalTrafficGB : r.monthlyTrafficGB) ?? '');
+    render();
+  });
+  form.addEventListener('input', (ev) => { if (ev.target !== pick) render(); });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  document.addEventListener(CHANGED, fillPick);
+  fillPick();
+</script>

@@ -1,0 +1,49 @@
+---
+import Page from '../../layouts/Page.astro';
+import { getStats } from '../../lib/stats.ts';
+const { tests, articles, airports } = await getStats();
+const owner = tests.filter((t) => t.data.origin === 'owner').length;
+const vendor = tests.filter((t) => t.data.origin === 'vendor').length;
+const tested = new Set(tests.map((t) => t.data.airport));
+const untested = airports.filter((a) => !tested.has(a.id));
+---
+
+<Page
+  title="2026 年度网络研究｜资料覆盖、证据等级与研究计划"
+  description="本站年度网络研究总览：现有测试记录的数量与来源、覆盖与缺口、证据分级方法、记录应包含的条件，以及后续的研究计划。"
+  h1="年度网络研究：我们手里有什么证据"
+  kicker="网络研究"
+  standfirst={`目前有 ${tests.length} 条记录：站长提供 ${owner} 条，品牌方提供 ${vendor} 条。它们能回答的问题有限。`}
+  isArticle
+  toc={[['coverage', '覆盖与缺口'], ['grade', '证据分级'], ['cannot', '不能得出的结论'], ['plan', '研究计划'], ['read', '相关文章']]}
+  related={[{ href: '/lab/', label: '测试记录原文' }, { href: '/articles/2026-ss-ssr-annual-observation/', label: '年度观察' }]}
+>
+  <h2 id="coverage">覆盖与缺口</h2>
+  <p>{airports.length} 家机场中有 {tested.size} 家至少有一条记录。尚无记录的是：{untested.map((a) => a.data.name).join('、')}。</p>
+  <h2 id="grade">证据分级</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th scope="col">来源</th><th scope="col">能说明</th><th scope="col">主要局限</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">站长提供的记录</th><td>特定时间在某网络下的延迟或测速</td><td>站长与机场有推广关系；设备、版本、运营商常缺失；节点图为整理图</td></tr>
+      <tr><th scope="row">品牌方记录</th><td>测试线路下的节点带宽与解锁检查</td><td>利益相关方提供；测试线路带宽远高于家庭宽带</td></tr>
+      <tr><th scope="row">本站独立实测</th><td>—</td><td>目前没有</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="cannot">现有资料不能得出的结论</h2>
+  <ul>
+    <li>不能给机场做速度排名：时间、网络、方法各不相同。</li>
+    <li>不能推断在线率或长期稳定性：几乎都是单次记录。</li>
+    <li>不能推断 Shadowsocks 节点表现：多数记录使用 VLESS 或未注明协议。</li>
+    <li>不能推断 SSR 表现：没有任何 SSR 记录。</li>
+  </ul>
+  <h2 id="plan">研究计划</h2>
+  <ul>
+    <li>补充浪网 22:00–23:00 时段记录。</li>
+    <li>收集原始截图，并补齐运营商、设备、客户端版本。</li>
+    <li>对同一机场在多个日期重复记录，再讨论稳定性。</li>
+    <li>单独记录 Shadowsocks 节点与加密方式。</li>
+  </ul>
+  <p>以上是计划，不是已经完成的工作。</p>
+  <h2 id="read">相关研究文章</h2>
+  <ul>{articles.filter((a) => a.data.category === '年度网络研究').map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>)}</ul>
+</Page>

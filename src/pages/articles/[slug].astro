@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Sources from '../../components/Sources.astro';
+
+export async function getStaticPaths() {
+  const list = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+  return list.map((a, i) => ({ params: { slug: a.id }, props: { article: a, prev: list[i - 1], next: list[i + 1] } }));
+}
+const { article, prev, next } = Astro.props;
+const d = article.data;
+const { Content, headings } = await render(article);
+const toc: [string, string][] = headings.filter((h) => h.depth === 2).map((h) => [h.slug, h.text]);
+---
+
+<Page
+  title={d.seoTitle}
+  description={d.description}
+  h1={d.title}
+  kicker={d.category}
+  standfirst={d.description}
+  isArticle
+  published={d.datePublished}
+  modified={d.dateModified}
+  crumbs={[{ name: '首页', href: '/' }, { name: '研究文章', href: '/articles/' }, { name: d.title, href: `/articles/${article.id}/` }]}
+  toc={[...toc, ['conclusion', '阅读结论'], ['sources', '资料来源']]}
+  related={d.related}
+>
+  <Content />
+  <div class="verdict" id="conclusion"><p class="verdict-title">阅读结论</p><p>{d.conclusion}</p></div>
+  <Sources items={d.sources} />
+  <p class="fine">
+    {prev && <>上一篇：<a href={`/articles/${prev.id}/`}>{prev.data.title}</a><br /></>}
+    {next && <>下一篇：<a href={`/articles/${next.id}/`}>{next.data.title}</a></>}
+  </p>
+</Page>

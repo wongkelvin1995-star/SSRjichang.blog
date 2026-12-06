@@ -1,0 +1,204 @@
+---
+import Base from '../layouts/Base.astro';
+import Dossier from '../components/Dossier.astro';
+import RowsTable from '../components/RowsTable.astro';
+import { homeSeo, site, formatDate } from '../data/site.ts';
+import { websiteLd } from '../lib/seo.ts';
+import { getStats } from '../lib/stats.ts';
+import { classify, entryPrices } from '../lib/airports.ts';
+import { underBudget, bestValuePerBrand, highTraffic, yearPacks } from '../lib/insights.ts';
+import { monthlyEquivalent, yuan, gb } from '../lib/calc.ts';
+import { faqGroups } from '../data/faq.ts';
+import { updates } from '../data/updates.ts';
+
+const { airports, ssList, ssrList, tests, articles, faqStats } = await getStats();
+const total = airports.length;
+const faqs = faqGroups(faqStats).flatMap((g) => g.items);
+const homeFaq = [0, 4, 7, 8, 15, 35].map((i) => faqs[i]);
+const featured = ssList.slice(0, 3);
+---
+
+<Base title={homeSeo.title} description={homeSeo.description} schema={[websiteLd(homeSeo.description)]}>
+  <div data-pagefind-body>
+    <section class="cover wrap">
+      <div>
+        <p class="kicker">{site.contentYear} 年度专题 · 读者优先的机场消费研究</p>
+        <h1>{homeSeo.h1}</h1>
+        <div class="intro">
+          <p>面对越来越多的机场服务，价格便宜不一定意味着性价比高，节点数量多也不代表实际使用体验更好。</p>
+          <p>如果你正在寻找支持 Shadowsocks 或 ShadowsocksR 的机场，可能会遇到许多问题：哪些机场仍然支持 SSR？不同套餐之间有什么区别？应该选择月付还是年付？自己的客户端是否兼容？</p>
+          <p>SSR机场希望从读者的实际需求出发，通过机场套餐研究、协议兼容性、真实网络测试资料及使用场景分析，帮助你更加全面地认识不同的机场服务。</p>
+          <p>本站不会单纯以价格决定推荐顺序，而是希望每一位读者了解不同机场的优势、限制及适用人群，在购买之前做出适合自己的选择。</p>
+          <p>本站机场资料从 2026 年开始整理，并将根据服务变化、协议支持情况、套餐价格及实际研究资料持续更新。</p>
+        </div>
+        <div class="verdict">
+          <p class="verdict-title">本期先说结论</p>
+          <p>目前收录的 {total} 家机场资料中，{ssList.length} 家列明支持 Shadowsocks，{ssrList.length === 0 ? '没有一家列明支持 ShadowsocksR' : `${ssrList.length} 家列明支持 ShadowsocksR`}。如果你的设备只能使用 SSR，请不要把下面任何 SS 机场当作 SSR 机场购买。<a href="/ssr-airports/">了解原因与替代办法</a></p>
+        </div>
+      </div>
+      <nav class="contents" aria-label="本期阅读索引">
+        <h2>本期阅读索引</h2>
+        <ol>
+          <li><a href="#standards">研究与推荐标准</a></li>
+          <li><a href="#annual-picks">本年度值得关注的 SS 机场</a></li>
+          <li><a href="#by-need">按预算、流量与场景选择</a></li>
+          <li><a href="#research-list">年度综合研究名单</a></li>
+          <li><a href="#value">单价与大流量研究</a></li>
+          <li><a href="#dossiers">品牌研究档案</a></li>
+          <li><a href="#ssr">SSR 兼容与技术观察</a></li>
+          <li><a href="#tests">网络测试档案</a></li>
+          <li><a href="#reading">购买须知与研究文章</a></li>
+          <li><a href="#faq">读者常见问题</a></li>
+        </ol>
+        <p class="fine" style="margin:12px 0 0">机场资料版本 2026-12-03<br />本页最近核对 {formatDate(site.lastVerifiedAt)}</p>
+      </nav>
+    </section>
+
+    <section class="band wrap" id="standards">
+      <div class="band-head"><h2>研究与推荐标准</h2><p>先交代依据，再谈推荐。</p></div>
+      <div class="band-body cols">
+        <div class="col"><h3>协议看书面资料</h3><p>只有资料明确写出的协议才标注。支持 SS、支持 Clash，都不推断为支持 SSR。</p></div>
+        <div class="col"><h3>价格对应同一档位</h3><p>月付价、年付价和流量取自同一套餐；年付折算价单独标明，不冒充月付。</p></div>
+        <div class="col"><h3>性能只引用记录</h3><p>测试分站长提供与品牌方提供两类，标注日期与缺失条件。本站没有独立实测。</p></div>
+        <div class="col"><h3>利益关系公开</h3><p>机场链接是站长的推广链接，排列顺序由站长指定。<a href="/about/#disclosure">完整披露</a></p></div>
+      </div>
+    </section>
+
+    <section class="band wrap" id="annual-picks">
+      <div class="band-head"><h2>本年度值得关注的 Shadowsocks 机场</h2><p>资料列明 SS 的 {ssList.length} 家，按站长指定的编辑推荐顺序排列。比较证据不足，因此不称“年度最佳”。</p></div>
+      <div class="band-body">
+        <ol class="index-list">
+          {ssList.map((a) => {
+            const p = entryPrices(a);
+            return (
+              <li>
+                <h3><a href={`/airports/${a.id}/`}>{a.data.name}</a></h3>
+                <p>{a.data.whyIncluded}</p>
+                <p class="fine">{p.month && <>月付起 {yuan(p.month.price)}／{gb(p.month.monthlyTrafficGB)}　</>}适合：{a.data.suitableFor[0]}</p>
+              </li>
+            );
+          })}
+        </ol>
+        <p><a href="/shadowsocks-airports/">阅读 Shadowsocks 机场推荐与逐家限制</a></p>
+      </div>
+    </section>
+
+    <section class="band wrap" id="by-need">
+      <div class="band-head"><h2>从你的需求出发</h2><p>以下列表仅含资料列明 SS 的机场，只按价格与流量筛出。</p></div>
+      <div class="band-body">
+        <h3>根据预算：月付 ¥20 以内</h3>
+        <RowsTable rows={underBudget(airports, 20)} label="月付二十元以内的套餐" />
+        <p>总支出更低的还有年付小包，例如 {yearPacks(airports).slice(0, 3).map((r) => `${r.brand}「${r.plan}」¥${r.price}/年`).join('、')}，但它们需要一次付清且每月流量较小。<a href="/budget/">用预算匹配器查询</a></p>
+        <div class="cols" style="margin-top:28px">
+          <div class="col"><h3>根据流量需求</h3><p>每月 100GB 左右以网页、聊天和少量视频为主时通常够用；经常看高清视频建议从 300GB 看起；多人共享或大量下载再考虑 700GB 以上。<a href="/high-traffic/">大流量机场选择</a></p></div>
+          <div class="col"><h3>新手与备用</h3><p>先买月付，用官方客户端在自己的晚间时段试几天。需要备用线路时，可比较小额年付，但先看退款条款。<a href="/annual-guide/">年度选购指南</a></p></div>
+          <div class="col"><h3>依赖第三方客户端</h3><p>如果必须用 Clash、Shadowrocket 或软路由，把“能否拿到订阅”放在价格之前确认。<a href="/subscription/">订阅条件</a></p></div>
+          <div class="col"><h3>AI 与流媒体</h3><p>品牌列出的支持清单不等于每个节点都可用，本站记录里就有分节点差异。按目标地区单独验证。<a href="/lab/">查看记录</a></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band wrap" id="research-list">
+      <div class="band-head"><h2>{site.contentYear} 年度综合研究名单</h2><p>全部 {total} 家。序号是站长指定的编辑顺序，不是测速名次。</p></div>
+      <div class="band-body">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="年度研究名单">
+          <table>
+            <thead><tr><th scope="col" class="num">序</th><th scope="col">机场</th><th scope="col">协议归类</th><th scope="col" class="num">最低月付</th><th scope="col" class="num">年付折算起</th></tr></thead>
+            <tbody>
+              {airports.map((a) => {
+                const p = entryPrices(a);
+                return (
+                  <tr>
+                    <td class="num">{a.data.order}</td>
+                    <th scope="row"><a href={`/airports/${a.id}/`}>{a.data.name}</a></th>
+                    <td>{classify(a.data)}</td>
+                    <td class="num">{p.month ? <>{yuan(p.month.price)}<br /><span class="fine">{gb(p.month.monthlyTrafficGB)}・{p.month.plan}</span></> : '—'}</td>
+                    <td class="num">{p.year ? <>{yuan(monthlyEquivalent(p.year.price, 'year'))}<br /><span class="fine">年付 {yuan(p.year.price)}・{gb(p.year.monthlyTrafficGB)}/月</span></> : '—'}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band wrap" id="value">
+      <div class="band-head"><h2>单价研究与大流量</h2><p>“性价比”在这里只指每 GB 价格，不含速度和稳定性。</p></div>
+      <div class="band-body">
+        <h3>每家单价最低的月付档位（SS，前六）</h3>
+        <RowsTable rows={bestValuePerBrand(airports).slice(0, 6)} label="每 GB 成本较低的月付档位" />
+        <p>这些数字多出现在大流量档。用不完的流量不结转时，实际单价会成倍上升。</p>
+        <h3>每月 700GB 以上（SS，单价前五）</h3>
+        <RowsTable rows={highTraffic(airports).slice(0, 5)} label="大流量月付档位" />
+        <p><a href="/compare/">进入套餐横向比较、筛选与成本计算</a></p>
+      </div>
+    </section>
+
+    <section class="band wrap" id="dossiers">
+      <div class="band-head"><h2>品牌研究档案</h2><p>节选编辑顺序靠前、且列明 SS 的三家。其余见机场资料库。</p></div>
+      <div class="band-body">
+        {featured.map((a) => <Dossier airport={a} />)}
+        <p><a href="/airports/">查看全部 {total} 家机场研究资料库</a></p>
+      </div>
+    </section>
+
+    <section class="band wrap" id="ssr">
+      <div class="band-head"><h2>SSR 兼容情况与技术观察</h2></div>
+      <div class="band-body cols">
+        <div class="col"><h3>当前 SSR机场兼容情况</h3><p>{ssrList.length === 0 ? '收录机场中暂无资料列明 SSR 的条目，因此本站没有发布 SSR 推荐榜。' : `${ssrList.length} 家资料列明 SSR。`}<a href="/ssr-airports/">收录标准</a></p></div>
+        <div class="col"><h3>ShadowsocksR 年度观察</h3><p>mihomo 文档仍列有 SSR；sing-box 已移除；早期专用客户端仓库多年少有更新。<a href="/shadowsocksr/">专题全文</a></p></div>
+        <div class="col"><h3>SS 与 SSR 的区别</h3><p>SSR 在 SS 之外增加协议与混淆参数，两者订阅和节点不能默认互换。<a href="/protocol-comparison/">逐项对照</a></p></div>
+        <div class="col"><h3>客户端与订阅兼容性</h3><p>客户端、机场协议、套餐订阅三层都要成立。<a href="/subscription/#protocol-checker">在线查询</a></p></div>
+      </div>
+    </section>
+
+    <section class="band wrap" id="tests">
+      <div class="band-head"><h2>网络测试档案</h2><p>共 {tests.length} 条记录，来源分别标注。</p></div>
+      <div class="band-body">
+        <ul class="index-list">
+          {tests.filter((t) => t.data.origin === 'owner').slice(0, 4).map((t) => (
+            <li><h3><a href={`/lab/#${t.id}`}>{t.data.title}</a></h3><p>{t.data.testedAt}</p></li>
+          ))}
+        </ul>
+        <p><a href="/lab/">阅读全部记录</a>　<a href="/research/">年度网络研究方法</a></p>
+      </div>
+    </section>
+
+    <section class="band wrap" id="reading">
+      <div class="band-head"><h2>购买前注意事项与研究文章</h2></div>
+      <div class="band-body">
+        <ul>
+          <li>确认协议与客户端匹配，尤其不要把 SS 当作 SSR。</li>
+          <li>书面确认所选套餐能否提供第三方订阅。</li>
+          <li>先小周期试用；长周期付款前问清退款条件。</li>
+          <li>只在官网结算页核对价格与优惠码，保管好订阅链接。</li>
+        </ul>
+        <ul class="index-list">
+          {[0, 5, 10, 11, 13, 19].map((i) => articles[i]).filter(Boolean).map((a) => (
+            <li><h3><a href={`/articles/${a.id}/`}>{a.data.title}</a></h3><p>{a.data.description}</p></li>
+          ))}
+        </ul>
+        <p><a href="/articles/">全部 {articles.length} 篇研究文章</a></p>
+      </div>
+    </section>
+
+    <section class="band wrap faq" id="faq">
+      <div class="band-head"><h2>读者常见问题</h2></div>
+      <div class="band-body">
+        {homeFaq.map((f) => <details><summary><h3>{f.q}</h3></summary><div><p>{f.a}</p></div></details>)}
+        <p style="margin-top:16px"><a href="/faq/">查看全部 {faqs.length} 条问答</a></p>
+      </div>
+    </section>
+
+    <section class="band wrap" id="about-updates">
+      <div class="band-head"><h2>年度更新与关于本站</h2></div>
+      <div class="band-body">
+        <ol class="timeline">
+          {updates.slice(0, 3).map((u) => <li><time datetime={u.date}>{formatDate(u.date)}</time><div>{u.type}：{u.items[0].text}</div></li>)}
+        </ol>
+        <p><a href="/updates/">更新历史与待澄清事项</a>　<a href="/about/">关于本站</a>　<a href="/about/#method">推荐标准</a>　<a href="/about/#disclosure">商业披露</a>　<a href="/about/#correction">联系纠错</a></p>
+      </div>
+    </section>
+  </div>
+</Base>

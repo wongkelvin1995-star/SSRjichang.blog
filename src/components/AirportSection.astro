@@ -1,0 +1,17 @@
+---
+/** 按条件列出纵向机场档案；没有符合条件的真实资料时如实说明，不填充占位机场。 */
+import { getAirports, type Airport } from '../lib/airports.ts';
+import Dossier from './Dossier.astro';
+interface Props { filter?: (a: Airport) => boolean; empty: string }
+const { filter = () => true, empty } = Astro.props;
+const list = (await getAirports()).filter(filter);
+---
+
+{list.length > 0 ? (
+  <div>
+    <p class="fine">以下按站长指定的编辑推荐顺序排列，不是测速排名。详见<a href="/about/#method">推荐顺序说明</a>。</p>
+    {list.map((a) => <Dossier airport={a} />)}
+  </div>
+) : (
+  <div class="note"><p>{empty}</p></div>
+)}

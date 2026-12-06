@@ -1,0 +1,66 @@
+---
+import { clients, levelLabel } from '../../data/clients.ts';
+import { getAirports } from '../../lib/airports.ts';
+import { supportLabel, thirdPartyLabel } from '../../lib/calc.ts';
+const airports = await getAirports();
+const data = {
+  clients: clients.map((c) => ({ id: c.id, name: c.name, platforms: c.platforms, ss: c.ss, ssr: c.ssr, maintenance: c.maintenance, sources: c.sources })),
+  levels: levelLabel,
+  airports: airports.map((a) => ({
+    id: a.id, name: a.data.name,
+    ss: supportLabel[a.data.ss.status], ssr: supportLabel[a.data.ssr.status],
+    ssEvidence: a.data.ss.evidence, ssrEvidence: a.data.ssr.evidence, condition: a.data.subscriptionCondition,
+    third: thirdPartyLabel[a.data.thirdParty], protocols: a.data.otherProtocols.join('、'),
+  })),
+};
+const platforms = [...new Set(clients.flatMap((c) => c.platforms))];
+---
+
+<section class="tool" id="protocol-checker" data-pagefind-ignore>
+  <h2>协议兼容性查询器</h2>
+  <p class="fine">分三层查询：客户端能否处理协议、机场是否提供该协议、套餐是否给出可导入的订阅。三层都成立才可能用得上。</p>
+  <form id="proto-form">
+    <div class="fields">
+      <label>你的系统<select name="platform"><option value="">全部</option>{platforms.map((p) => <option>{p}</option>)}</select></label>
+      <label>需要的协议<select name="protocol"><option value="ssr">ShadowsocksR</option><option value="ss">Shadowsocks</option></select></label>
+      <label>客户端<select name="client"></select></label>
+      <label>机场<select name="airport"><option value="">不指定</option>{airports.map((a) => <option value={a.id}>{a.data.name}</option>)}</select></label>
+    </div>
+  </form>
+  <div class="output" id="proto-out" aria-live="polite"></div>
+  <script type="application/json" id="proto-data" is:inline set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+</section>
+
+<script>
+  import { escapeHtml as e } from '../../lib/calc.ts';
+  const d = JSON.parse(document.getElementById('proto-data')!.textContent!);
+  const form = document.getElementById('proto-form') as HTMLFormElement;
+  const out = document.getElementById('proto-out')!;
+  const sel = (n: string) => form.elements.namedItem(n) as HTMLSelectElement;
+
+  function fillClients() {
+    const p = sel('platform').value;
+    const prev = sel('client').value;
+    const list = d.clients.filter((c: any) => !p || c.platforms.includes(p));
+    sel('client').innerHTML = list.map((c: any) => `<option value="${c.id}">${e(c.name)}</option>`).join('');
+    if (list.some((c: any) => c.id === prev)) sel('client').value = prev;
+  }
+  function render() {
+    const proto = sel('protocol').value as 'ss' | 'ssr';
+    const label = proto === 'ss' ? 'Shadowsocks' : 'ShadowsocksR';
+    const c = d.clients.find((x: any) => x.id === sel('client').value);
+    if (!c) { out.innerHTML = ''; return; }
+    let html = `<p role="status"><strong>${e(c.name)} × ${label}：${d.levels[c[proto].level]}</strong></p><p>${e(c[proto].note)}</p><p class="fine">平台：${e(c.platforms.join('、'))}。维护情况：${e(c.maintenance)}<br>依据：${c.sources.map((s: any) => `<a href="${e(s.url)}" rel="noopener" target="_blank">${e(s.label)}</a>`).join('；')}</p>`;
+    const a = d.airports.find((x: any) => x.id === sel('airport').value);
+    if (a) {
+      const ev = a[`${proto}Evidence`];
+      html += `<p><strong>${e(a.name)} × ${label}：${a[proto]}</strong>${ev ? `<br><span class="fine">依据：${e(ev)}</span>` : ''}</p><p>第三方订阅：${e(a.third)}${a.condition ? `（${e(a.condition)}）` : ''}${a.protocols ? `<br>资料列明的其他协议：${e(a.protocols)}` : ''}<br><a href="/airports/${e(a.id)}/">查看研究档案</a></p>`;
+    }
+    html += '<p class="fine">客户端支持某个协议，不代表某条订阅一定能导入：加密方式、协议插件与混淆组合都需要匹配。</p>';
+    out.innerHTML = html;
+  }
+  form.addEventListener('change', (ev) => { if ((ev.target as HTMLElement).getAttribute('name') === 'platform') fillClients(); render(); });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  fillClients();
+  render();
+</script>

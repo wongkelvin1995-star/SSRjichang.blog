@@ -1,0 +1,54 @@
+---
+import Page from '../../layouts/Page.astro';
+import Sources from '../../components/Sources.astro';
+import { src } from '../../data/sources.ts';
+---
+
+<Page
+  title="Shadowsocks 是什么｜协议原理、加密方式与客户端"
+  description="Shadowsocks 知识专题：工作方式、AEAD 与 2022 版加密、ss:// 链接与在线配置格式、主要开源实现和客户端，以及它与机场服务之间的关系。"
+  h1="Shadowsocks：工作方式、现行规范与客户端"
+  kicker="Shadowsocks"
+  standfirst="这一篇回答“它是什么、怎么用得对”。想比较具体机场与套餐，请看 Shadowsocks 机场研究。"
+  isArticle
+  toc={[['what', '它是什么'], ['how', '一次连接怎么走'], ['cipher', '加密方式怎么选'], ['link', '链接与订阅格式'], ['impl', '开源实现与客户端'], ['airport', '它与机场的关系'], ['limits', '它不能做什么']]}
+  related={[{ href: '/shadowsocks-airports/', label: 'Shadowsocks 机场推荐与选购' }, { href: '/protocol-comparison/', label: 'SS 与 SSR 区别' }, { href: '/shadowsocksr/', label: 'ShadowsocksR 专题' }, { href: '/subscription/', label: '订阅与兼容性' }]}
+>
+  <h2 id="what">Shadowsocks 是什么</h2>
+  <p>官方文档把它描述为一个大致基于 SOCKS5 的安全分流代理。它是开源项目，通常缩写为 SS。它本身是一套协议和若干软件实现，不是某个服务商，也不附带节点。</p>
+
+  <h2 id="how">一次连接是怎么走的</h2>
+  <p>你的应用把请求交给本机运行的 ss-local，它在本地扮演 SOCKS5 服务器；ss-local 加密后发给远程的 ss-remote；远程端解密，再访问目标网站，返回数据沿原路回来。TCP 与 UDP 都可以代理。分流规则决定哪些请求走这条路，哪些直接连接。</p>
+
+  <h2 id="cipher">加密方式怎么选</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th scope="col">类别</th><th scope="col">示例</th><th scope="col">建议</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">AEAD</th><td>chacha20-ietf-poly1305、aes-256-gcm、aes-128-gcm</td><td>官方 AEAD 文档列出的主要方式；AES-GCM 适合有硬件加速的设备</td></tr>
+      <tr><th scope="row">2022 版（SIP022）</th><td>2022-blake3-aes-128-gcm、2022-blake3-aes-256-gcm</td><td>较新的规范，提供完整重放保护；使用 base64 预共享密钥；不提供前向保密</td></tr>
+      <tr><th scope="row">旧流加密</th><td>aes-256-cfb、rc4-md5、chacha20-ietf 等</td><td>官方页面称其已被完全攻破、将移除，新用户应使用 AEAD</td></tr>
+    </tbody>
+  </table></div>
+  <p>读者能做的很简单：打开节点配置看加密方式。如果还是 cfb 或 rc4-md5，向服务商询问是否有 AEAD 节点。</p>
+
+  <h2 id="link">链接与订阅格式</h2>
+  <p>SIP002 定义了 ss:// 链接：用户信息（加密方式与密码）、服务器地址、端口，可带插件参数和名称。AEAD-2022 方式的用户信息按规范采用百分号编码而不是 Base64URL，因此老客户端可能解析不了新链接。SIP008 则定义了通过 HTTPS 下发的 JSON 配置清单，可携带多台服务器及已用、剩余流量字段。</p>
+  <p>机场给的“订阅”不一定是这两种格式，也可能是某个客户端专用的配置文件。导入前确认格式与客户端匹配。</p>
+
+  <h2 id="impl">开源实现与客户端</h2>
+  <ul>
+    <li>shadowsocks-rust：Rust 实现，项目对旧流加密功能标注了不安全警告。</li>
+    <li>shadowsocks-libev：原仓库现以 shadowsocks-c 名称呈现，说明文件称它曾进入仅修复缺陷阶段，2026 年 9 月对 C 实现做了现代化改造。</li>
+    <li>shadowsocks-windows 与 shadowsocks-android：官方组织下的客户端仓库，本站查看时未见归档提示。</li>
+    <li>mihomo、sing-box 等通用内核：文档均列出 SS，并包含 2022 版方式。</li>
+  </ul>
+  <p>本站未能取得上述项目的最新发布版本号，请以项目发布页为准。逐个软件的支持情况见<a href="/subscription/#protocol-checker">兼容性查询器</a>。</p>
+
+  <h2 id="airport">Shadowsocks 与机场的关系</h2>
+  <p>机场是出售节点访问额度的服务商，Shadowsocks 只是它们可能使用的协议之一。同一家机场可以同时提供 SS 和 VLESS；也可能某个套餐只开放其中一种。协议支持、客户端兼容和订阅获取条件是三件要分别确认的事。</p>
+
+  <h2 id="limits">它不能替你做什么</h2>
+  <p>Shadowsocks 是代理协议，不是匿名工具。服务端能看到你访问的目标地址；是否记录日志取决于运营者。使用任何代理服务都应遵守所在地法律，涉及账户和支付时照常使用网站自身的 HTTPS 与二次验证。</p>
+
+  <Sources items={[src.ssHome, src.ssWhat, src.aead, src.stream, src.sip022, src.sip002, src.sip008, src.ssRust, src.ssC, src.ssWin, src.ssAndroid, src.mihomoSs, src.singSs]} />
+</Page>

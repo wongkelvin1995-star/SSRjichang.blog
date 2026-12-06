@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { record: CollectionEntry<'tests'>; level?: 2 | 3 }
+const { record, level = 2 } = Astro.props;
+const t = record.data;
+const H = `h${level}` as 'h2' | 'h3';
+const origin = { owner: '站长提供的测试记录', vendor: '机场品牌方提供的资料', 'third-party': '第三方公开资料' }[t.origin];
+---
+
+<article class="record" id={record.id}>
+  <H>{t.title}</H>
+  <p><span class="tag">{origin}</span><span class="tag">{t.sortDate}</span></p>
+  <dl class="facts">
+    <div><dt>测试时间</dt><dd>{t.testedAt}</dd></div>
+    <div><dt>时区</dt><dd>{t.timezone}</dd></div>
+    <div><dt>运营商 / 线路</dt><dd>{t.isp}</dd></div>
+    <div><dt>设备</dt><dd>{t.device}</dd></div>
+    <div><dt>网络环境</dt><dd>{t.network}</dd></div>
+    <div><dt>客户端 / 工具</dt><dd>{t.client}</dd></div>
+    <div><dt>节点</dt><dd>{t.nodeRegion}</dd></div>
+    <div><dt>测试方法</dt><dd>{t.method}</dd></div>
+  </dl>
+  <ul class="results">{t.results.map((r) => <li>{r}</li>)}</ul>
+  <p class="fine">结果限制：{t.limitations}<br />资料来源：{t.source}</p>
+  {t.screenshots.map((s) => (
+    <details>
+      <summary>查看节点实测整理图</summary>
+      <figure>
+        <a href={s.src}><img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" style="height:auto" /></a>
+        <figcaption>站长提供的整理图（非客户端原始截图），图内标注了整理方站点名称与其使用建议；原始截图尚未提供。点击查看大图。</figcaption>
+      </figure>
+    </details>
+  ))}
+</article>

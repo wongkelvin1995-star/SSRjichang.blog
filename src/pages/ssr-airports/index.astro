@@ -1,0 +1,45 @@
+---
+import Page from '../../layouts/Page.astro';
+import AirportSection from '../../components/AirportSection.astro';
+import { getStats } from '../../lib/stats.ts';
+import { isSSR } from '../../lib/airports.ts';
+const { airports, ssrList, ssList } = await getStats();
+---
+
+<Page
+  title="SSR 兼容机场研究｜哪些机场列明支持 ShadowsocksR？"
+  description={`按书面资料核对机场的 SSR 兼容情况：当前收录 ${airports.length} 家中列明 ShadowsocksR 的有 ${ssrList.length} 家。附收录标准、向客服确认的问题与替代办法。`}
+  h1="SSR 兼容机场：目前资料能确认什么？"
+  kicker="SSR 兼容机场"
+  standfirst={ssrList.length === 0 ? `结论先行：本站收录的 ${airports.length} 家机场资料中，没有一家列明支持 ShadowsocksR，所以这一页暂时没有推荐名单。` : `当前有 ${ssrList.length} 家资料列明 ShadowsocksR。`}
+  toc={[['list', '兼容名单'], ['standard', '收录标准'], ['ask', '向服务商确认'], ['options', '现在可以怎么办'], ['status', '各家协议状态']]}
+  related={[{ href: '/shadowsocksr/', label: 'ShadowsocksR 专题' }, { href: '/shadowsocks-airports/', label: 'Shadowsocks 机场' }, { href: '/articles/why-ss-airport-may-not-support-ssr/', label: '文章：为什么支持 SS 不等于支持 SSR' }]}
+>
+  <h2 id="list">兼容名单</h2>
+  <AirportSection filter={isSSR} empty="暂无可以列出的机场。支持 Shadowsocks 或 Clash 都不能作为支持 SSR 的依据。若某家服务商能提供 SSR 节点的书面说明与订阅证据，核实后会加入本页并记入更新日志。" />
+
+  <h2 id="standard">收录标准</h2>
+  <ul>
+    <li>资料或官方页面明确写出 ShadowsocksR（不是仅写 Shadowsocks）。</li>
+    <li>说明哪些套餐包含 SSR 节点，以及订阅如何获取。</li>
+    <li>记录依据来源和核对日期；超过时效会重新确认。</li>
+  </ul>
+
+  <h2 id="ask">可以直接发给客服的问题</h2>
+  <blockquote>请确认：我要购买的套餐是否包含 ShadowsocksR（SSR）节点？订阅链接能否导出 ssr 类型节点？使用的协议、混淆和加密方式分别是什么？如果无法使用，如何退款？</blockquote>
+  <p>得到含糊回答，例如“支持小火箭就行”，应视为未确认。</p>
+
+  <h2 id="options">如果你正在找 SSR机场，现在可以怎么办</h2>
+  <div class="cols">
+    <div class="col"><h3>设备可以装新客户端</h3><p>改看资料列明 Shadowsocks 的 <a href="/shadowsocks-airports/">{ssList.length} 家机场</a>，或你客户端支持的其他协议。这是替代方案，不是 SSR。</p></div>
+    <div class="col"><h3>设备只能用 SSR</h3><p>不要根据本站任何现有条目直接购买。先用上面的问题向服务商确认，并只做最小额试用。</p></div>
+    <div class="col"><h3>仍在用旧订阅</h3><p>阅读<a href="/shadowsocksr/#risk">旧客户端风险</a>，提前准备迁移。</p></div>
+  </div>
+
+  <h2 id="status">各家协议状态一览</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th scope="col">机场</th><th scope="col">ShadowsocksR</th><th scope="col">Shadowsocks</th><th scope="col">其他协议</th></tr></thead>
+    <tbody>{airports.map((a) => <tr><th scope="row"><a href={`/airports/${a.id}/`}>{a.data.name}</a></th><td>{a.data.ssr.status === 'confirmed' ? '资料列明支持' : '资料未列出'}</td><td>{a.data.ss.status === 'confirmed' ? '资料列明支持' : '资料未列出'}</td><td>{a.data.otherProtocols.join('、') || '—'}</td></tr>)}</tbody>
+  </table></div>
+  <p class="fine">“资料未列出”表示没有依据，不等同于服务商书面声明不支持。</p>
+</Page>

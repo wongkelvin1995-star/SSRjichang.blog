@@ -1,0 +1,65 @@
+---
+import { getAirports, toRows } from '../../lib/airports.ts';
+import { columns, rowHtml, groupTiers, applyFilters } from '../../lib/table.ts';
+interface Props { ss?: boolean }
+const { ss = false } = Astro.props;
+const tiers = groupTiers(toRows(await getAirports()));
+const initial = applyFilters(tiers, { maxMonthly: null, minTraffic: null, cycle: 'month', ss, ssr: false, multi: false, thirdParty: false });
+---
+
+<section class="tool" id="plan-table">
+  <h2>套餐横向比较与筛选</h2>
+  <form id="filter-form" class="filters" data-pagefind-ignore>
+    <div class="fields">
+      <label>折算月均预算上限（元）<input name="maxMonthly" type="number" min="0" step="1" inputmode="decimal" /></label>
+      <label>每月流量下限（GB）<input name="minTraffic" type="number" min="0" step="10" inputmode="numeric" /></label>
+      <label>计费周期<select name="cycle"><option value="month">有月付价的档位</option><option value="year">有年付价的档位</option><option value="any">全部档位（含流量包）</option></select></label>
+    </div>
+    <fieldset>
+      <legend>只保留满足以下条件的套餐</legend>
+      <div class="checks">
+        <label><input type="checkbox" name="ss" checked={ss} />资料列明 SS</label>
+        <label><input type="checkbox" name="ssr" />资料列明 SSR</label>
+        <label><input type="checkbox" name="multi" />两种以上协议</label>
+        <label><input type="checkbox" name="thirdParty" />可提供第三方订阅（含需联系客服）</label>
+      </div>
+    </fieldset>
+    <p style="margin-top:14px"><button type="reset" class="ghost">清除筛选</button></p>
+  </form>
+  <p class="fine" id="table-count" role="status">显示 {initial.length} / {tiers.length} 个档位</p>
+  <div class="table-scroll tall" tabindex="0" role="region" aria-label="套餐比较表，可左右滚动">
+    <table class="wide">
+      <thead><tr>{columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+      <tbody id="plan-body" set:html={initial.map(rowHtml).join('')}></tbody>
+    </table>
+  </div>
+  <p class="fine">同一行的价格对应同一份流量。“年付折算月均”是年付总价除以 12，并不代表可以按月支付。每 GB 成本按该周期实付价除以周期总流量计算，未计优惠码。价格以站长提供的 2026-12-03 版资料为准，请以结算页为最终依据。</p>
+</section>
+
+<script>
+  import { allRows, numberOrNull, CHANGED } from '../../lib/store.ts';
+  import { rowHtml, groupTiers, applyFilters, columns, type Filters } from '../../lib/table.ts';
+
+  const form = document.getElementById('filter-form') as HTMLFormElement;
+  const body = document.getElementById('plan-body')!;
+  const count = document.getElementById('table-count')!;
+
+  function render() {
+    const f = new FormData(form);
+    const filters: Filters = {
+      maxMonthly: numberOrNull(f.get('maxMonthly')), minTraffic: numberOrNull(f.get('minTraffic')),
+      cycle: f.get('cycle') as Filters['cycle'], ss: f.has('ss'), ssr: f.has('ssr'), multi: f.has('multi'), thirdParty: f.has('thirdParty'),
+    };
+    const all = groupTiers(allRows());
+    const shown = applyFilters(all, filters);
+    body.innerHTML = shown.length
+      ? shown.map(rowHtml).join('')
+      : `<tr><td colspan="${columns.length}">没有档位同时满足当前条件。${filters.ssr ? '目前本站收录的机场资料均未列明 ShadowsocksR。' : ''}</td></tr>`;
+    count.textContent = `显示 ${shown.length} / ${all.length} 个档位`;
+  }
+  form.addEventListener('input', render);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('reset', () => setTimeout(render));
+  document.addEventListener(CHANGED, render);
+  render();
+</script>

@@ -1,0 +1,31 @@
+---
+import Page from '../../layouts/Page.astro';
+import { faqGroups } from '../../data/faq.ts';
+import { getStats } from '../../lib/stats.ts';
+import { faqLd } from '../../lib/seo.ts';
+const { faqStats } = await getStats();
+const groups = faqGroups(faqStats);
+const all = groups.flatMap((g) => g.items);
+---
+
+<Page
+  title={`SSR 与 SS 机场常见问题｜${all.length} 条读者问答`}
+  description="关于 SSR机场、ShadowsocksR、Shadowsocks、套餐价格、订阅获取、客户端兼容、测速资料与推荐标准的常见问题与直接回答。"
+  h1={`读者常见问题（${all.length} 条）`}
+  kicker="常见问题"
+  standfirst="点开问题查看回答。涉及机场数量和协议情况的答案随资料库自动保持一致。"
+  schema={[faqLd(all)]}
+  toc={groups.map((g) => [g.id, g.title])}
+  related={[{ href: '/articles/', label: '研究文章' }, { href: '/about/', label: '关于本站' }]}
+>
+  <div class="faq">
+    {groups.map((g) => (
+      <section>
+        <h2 id={g.id}>{g.title}</h2>
+        {g.items.map((f) => (
+          <details><summary><h3>{f.q}</h3></summary><div><p>{f.a}</p>{f.link && <p><a href={f.link.href}>{f.link.label}</a></p>}</div></details>
+        ))}
+      </section>
+    ))}
+  </div>
+</Page>

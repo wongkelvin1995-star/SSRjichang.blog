@@ -1,0 +1,47 @@
+---
+import Page from '../../layouts/Page.astro';
+import Sources from '../../components/Sources.astro';
+import { src } from '../../data/sources.ts';
+---
+
+<Page
+  title="SS 与 SSR 的区别｜参数、链接、客户端逐项对照"
+  description="Shadowsocks 与 ShadowsocksR 的逐项对照表：节点参数、加密与插件、链接格式、规范与维护、客户端支持，以及换协议时需要检查的事项。"
+  h1="SS 与 SSR 的区别：逐项对照"
+  kicker="协议区别"
+  standfirst="需要快速查差异时看这张表；想了解来龙去脉，请读 ShadowsocksR 专题。"
+  isArticle
+  toc={[['table', '对照表'], ['mix', '能不能混用'], ['switch', '切换检查清单'], ['other', '与其他协议']]}
+  related={[{ href: '/shadowsocksr/', label: 'ShadowsocksR 专题' }, { href: '/shadowsocks/', label: 'Shadowsocks 专题' }, { href: '/subscription/', label: '订阅兼容性' }]}
+>
+  <h2 id="table">对照表</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th scope="col">项目</th><th scope="col">Shadowsocks（SS）</th><th scope="col">ShadowsocksR（SSR）</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">来历</th><td>2012 年发布的开源项目</td><td>其分支项目</td></tr>
+      <tr><th scope="row">节点参数</th><td>服务器、端口、密码、加密方式、可选插件</td><td>服务器、端口、密码、加密方式、协议、混淆及各自参数</td></tr>
+      <tr><th scope="row">抗识别思路</th><td>依靠现行加密规范及可选插件</td><td>内置协议与混淆插件</td></tr>
+      <tr><th scope="row">加密规范</th><td>AEAD；SIP022 定义 2022 版</td><td>常见配置仍搭配较旧的流加密方式</td></tr>
+      <tr><th scope="row">分享链接</th><td>ss://（SIP002）</td><td>ssr://</td></tr>
+      <tr><th scope="row">在线配置规范</th><td>SIP008</td><td>未见同类公开规范</td></tr>
+      <tr><th scope="row">通用内核支持</th><td>mihomo、sing-box 文档均列出</td><td>mihomo 文档列出；sing-box 1.6.0 已移除</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="mix">能不能混用</h2>
+  <p>不要默认可以。只支持 SS 的客户端不认识 SSR 的协议与混淆参数；反过来，SSR 客户端能否连接 SS 节点取决于具体实现与加密方式，2022 版 SS 尤其不应假设旧 SSR 客户端支持。把 ssr:// 链接改个前缀也不会变成 ss://，两者编码内容不同。</p>
+
+  <h2 id="switch">从 SSR 换到 SS 的检查清单</h2>
+  <ol>
+    <li>确认新机场资料明确写有 Shadowsocks，并询问加密方式。</li>
+    <li>确认客户端支持该加密方式，2022 版需要较新版本。</li>
+    <li>确认订阅可以导出为客户端能读的格式。</li>
+    <li>导入后先保留旧配置，验证无误再删除。</li>
+    <li>路由器用户确认固件插件版本。</li>
+  </ol>
+
+  <h2 id="other">与 VLESS、Trojan、Hysteria2 的关系</h2>
+  <p>它们是另外的协议，既不是 SS 的升级版本号，也不能用 SS 或 SSR 客户端的同一套参数连接。不少客户端能同时处理多种协议，选择时看清单即可。</p>
+
+  <Sources items={[src.ssWhat, src.aead, src.stream, src.sip002, src.sip008, src.sip022, src.wikiZh, src.mihomoSs, src.mihomoSsr, src.singDep, src.singSs]} />
+</Page>

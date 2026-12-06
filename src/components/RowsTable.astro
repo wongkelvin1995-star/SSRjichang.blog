@@ -1,0 +1,25 @@
+---
+import { type PlanRow, cycleLabel, costPerGB, monthlyEquivalent, yuan, gb } from '../lib/calc.ts';
+interface Props { rows: PlanRow[]; label: string }
+const { rows, label } = Astro.props;
+---
+
+<div class="table-scroll" tabindex="0" role="region" aria-label={label}>
+  <table>
+    <thead><tr><th scope="col">品牌</th><th scope="col">套餐</th><th scope="col" class="num">实付价格</th><th scope="col" class="num">每月流量</th><th scope="col" class="num">每 GB 成本</th></tr></thead>
+    <tbody>
+      {rows.map((r) => {
+        const c = costPerGB(r);
+        return (
+          <tr>
+            <th scope="row"><a href={`/airports/${r.slug}/`}>{r.brand}</a></th>
+            <td>{r.plan}</td>
+            <td class="num">{yuan(r.price)}{r.cycle === 'once' ? '（一次性）' : `／${cycleLabel[r.cycle]}`}{r.cycle === 'year' && <><br /><span class="fine">折合每月 {yuan(monthlyEquivalent(r.price, r.cycle))}</span></>}</td>
+            <td class="num">{r.cycle === 'once' ? `总量 ${gb(r.totalTrafficGB)}` : gb(r.monthlyTrafficGB)}</td>
+            <td class="num">{c === null ? '—' : `¥${c.toFixed(3)}`}</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,93 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import { site, mainNav, subNav, footerNav, formatDate } from '../data/site.ts';
+import { breadcrumbLd, type Crumb } from '../lib/seo.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  crumbs?: Crumb[];
+  schema?: object[];
+  ogType?: 'website' | 'article';
+  published?: string;
+  modified?: string;
+  noindex?: boolean;
+}
+const { title, description, crumbs = [], schema = [], ogType = 'website', published, modified, noindex = false } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, site.url).href;
+const ogImage = `${site.url}/og-default.png`;
+const ld = [...schema, ...(crumbs.length ? [breadcrumbLd(crumbs)] : [])];
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#16382e" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SSR机场 ShadowsocksR Airport Journal" />
+    {published && <meta property="article:published_time" content={published} />}
+    {modified && <meta property="article:modified_time" content={modified} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {ld.map((o) => <script type="application/ld+json" is:inline set:html={JSON.stringify(o).replace(/</g, '\\u003c')} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="masthead">
+      <div class="wrap">
+        <div class="mast-meta">
+          <span>读者优先的年度机场消费研究与选购指南</span>
+          <span>资料最近核对：<time datetime={site.lastVerifiedAt}>{formatDate(site.lastVerifiedAt)}</time></span>
+        </div>
+        <div class="mast-brand">
+          <a class="logo" href="/"><strong>{site.name}</strong><span>{site.nameEn}</span></a>
+          <div class="mast-issue">{site.contentYear} 年度刊<br /><a href="/search/">全站搜索</a></div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="主导航">
+        <div class="wrap"><ul>{mainNav.map((n) => <li><a href={n.href} aria-current={n.href === path ? 'page' : undefined}>{n.label}</a></li>)}</ul></div>
+      </nav>
+      <nav class="nav subnav" aria-label="二级导航">
+        <div class="wrap"><ul>{subNav.map((n) => <li><a href={n.href} aria-current={n.href === path ? 'page' : undefined}>{n.label}</a></li>)}</ul></div>
+      </nav>
+    </header>
+    {crumbs.length > 0 && (
+      <nav class="crumbs wrap" aria-label="面包屑">
+        <ol>{crumbs.map((c, i) => <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}</li>)}</ol>
+      </nav>
+    )}
+    <main id="main"><slot /></main>
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-cols">
+          {footerNav.map((g) => (
+            <div><p class="footer-title">{g.title}</p><ul>{g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></div>
+          ))}
+        </div>
+        <div class="footer-legal">
+          <p>{site.name}（{site.nameEn}）是独立的中文博客，不是 Shadowsocks 或 ShadowsocksR 的官方项目。本站内容用于消费研究与技术了解，请遵守你所在地区的法律法规。</p>
+          <p>机场链接可能带有推广关系，详见<a href="/about/#disclosure">商业推广披露</a>。内容年度 {site.contentYear}，站点最近修订 {formatDate(site.dateModified)}。</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

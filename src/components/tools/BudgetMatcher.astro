@@ -1,0 +1,69 @@
+---
+interface Props { budget?: number; traffic?: number }
+const { budget = 20, traffic = 100 } = Astro.props;
+---
+
+<section class="tool" id="budget-matcher" data-pagefind-ignore>
+  <h2>机场预算匹配器</h2>
+  <p class="fine">输入预算和每月流量需求，列出同时满足两项条件的真实套餐，按折算月均价从低到高排列。</p>
+  <form id="match-form">
+    <div class="fields">
+      <label>每月预算（元）<input name="budget" type="number" min="1" step="1" value={budget} inputmode="decimal" /></label>
+      <label>每月流量需求（GB）<input name="traffic" type="number" min="0" step="10" value={traffic} inputmode="numeric" /></label>
+      <label>付款方式<select name="cycle"><option value="any">不限</option><option value="month">只接受月付</option><option value="year">接受年付</option></select></label>
+      <label>协议要求<select name="protocol"><option value="any">不限</option><option value="ss">需要 SS（资料列明）</option><option value="ssr">需要 SSR（资料列明）</option></select></label>
+    </div>
+  </form>
+  <details>
+    <summary>不知道需要多少流量？按使用时长估算</summary>
+    <form id="estimate-form">
+      <div class="fields">
+        <label>每天看视频（小时）<input name="video" type="number" min="0" step="0.5" value="1" inputmode="decimal" /></label>
+        <label>视频每小时消耗（GB，可修改）<input name="rate" type="number" min="0" step="0.5" value="2" inputmode="decimal" /></label>
+        <label>网页、社交等每天（GB，可修改）<input name="other" type="number" min="0" step="0.1" value="0.5" inputmode="decimal" /></label>
+      </div>
+      <p id="estimate-out" role="status"></p>
+      <button type="button" id="estimate-apply" class="ghost">把估算值填入需求</button>
+    </form>
+  </details>
+  <div class="output" id="match-out" aria-live="polite"></div>
+</section>
+
+<script>
+  import { allRows, numberOrNull, CHANGED } from '../../lib/store.ts';
+  import { matchPlans, escapeHtml as e, cycleLabel, monthlyEquivalent, yuan, gb, supportLabel, type MatchQuery } from '../../lib/calc.ts';
+
+  const form = document.getElementById('match-form') as HTMLFormElement;
+  const est = document.getElementById('estimate-form') as HTMLFormElement;
+  const out = document.getElementById('match-out')!;
+  let estimate = 0;
+
+  function render() {
+    const f = new FormData(form);
+    const rows = allRows();
+    if (!rows.length) { out.innerHTML = '<p class="fine">还没有可匹配的套餐。本站资料录入后会自动参与匹配；你也可以先录入自己正在考虑的套餐。</p>'; return; }
+    const q: MatchQuery = {
+      budgetPerMonth: numberOrNull(f.get('budget')) ?? 0, trafficPerMonthGB: numberOrNull(f.get('traffic')) ?? 0,
+      cycle: f.get('cycle') as MatchQuery['cycle'], protocol: f.get('protocol') as MatchQuery['protocol'],
+    };
+    const { matched, excluded: x } = matchPlans(rows, q);
+    const why = [x.price && `超出预算 ${x.price} 个价格`, x.traffic && `流量不足 ${x.traffic} 个`, x.protocol && `资料未列明所需协议 ${x.protocol} 个`, x.cycle && `付款周期不符 ${x.cycle} 个`, x.incomplete && `缺少月度数据 ${x.incomplete} 个`].filter(Boolean).join('，');
+    out.innerHTML = `<p role="status">匹配到 ${matched.length} 个套餐${why ? `；已排除：${why}` : ''}。</p>${matched.length ? `<ul>${matched.map((r) => `<li><strong>${e(r.brand)} · ${e(r.plan)}</strong>${r.mine ? '（你录入）' : ''}：${cycleLabel[r.cycle]}实付 ${yuan(r.price)}，折算每月 ${yuan(monthlyEquivalent(r.price, r.cycle))}，每月 ${gb(r.monthlyTrafficGB)}；SS ${supportLabel[r.ss]}，SSR ${supportLabel[r.ssr]}${r.mine ? '' : `。<a href="/airports/${e(r.slug)}/">研究档案</a>`}</li>`).join('')}</ul>` : `<p class="fine">可以尝试提高预算、降低流量需求或放宽协议要求。${q.protocol === 'ssr' ? '目前本站收录的机场资料均未列明 ShadowsocksR。' : '不要因为没有匹配结果就选择协议不明的套餐。'}</p>`}`;
+  }
+  function renderEstimate() {
+    const f = new FormData(est);
+    estimate = Math.ceil(30 * ((numberOrNull(f.get('video')) ?? 0) * (numberOrNull(f.get('rate')) ?? 0) + (numberOrNull(f.get('other')) ?? 0)));
+    document.getElementById('estimate-out')!.textContent = `按这些假设，30 天约需 ${estimate} GB。实际消耗取决于清晰度和应用，仅供估算。`;
+  }
+  document.getElementById('estimate-apply')!.addEventListener('click', () => {
+    (form.elements.namedItem('traffic') as HTMLInputElement).value = String(estimate);
+    render();
+  });
+  form.addEventListener('input', render);
+  est.addEventListener('input', renderEstimate);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  est.addEventListener('submit', (e) => e.preventDefault());
+  document.addEventListener(CHANGED, render);
+  renderEstimate();
+  render();
+</script>

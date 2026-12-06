@@ -1,0 +1,49 @@
+---
+import Page from '../../layouts/Page.astro';
+import { site, formatDate } from '../../data/site.ts';
+---
+
+<Page
+  title="关于本站｜编辑原则、收录标准、推荐顺序与商业披露"
+  description="SSR机场的编辑研究原则、机场收录标准、推荐顺序说明、协议兼容核实标准、测速资料来源、商业推广披露、更新政策与纠错方式。"
+  h1="关于本站：我们怎样研究，又有什么利益关系"
+  kicker="关于本站"
+  standfirst="SSR机场（ShadowsocksR Airport Journal）是一个中文独立博客，不是任何开源项目的官方网站。"
+  toc={[['who', '本站是什么'], ['principles', '编辑研究原则'], ['inclusion', '收录标准'], ['method', '推荐顺序说明'], ['verification', '协议核实标准'], ['tests', '测速资料来源'], ['disclosure', '商业推广披露'], ['updates', '资料更新政策'], ['correction', '联系纠错']]}
+  related={[{ href: '/privacy/', label: '隐私政策' }, { href: '/updates/', label: '更新记录' }]}
+>
+  <h2 id="who">本站是什么</h2>
+  <p>一个围绕 SSR、ShadowsocksR 与 Shadowsocks 机场选购的年度研究型博客，目标是让读者在付款前弄清协议、价格、限制和证据强度。</p>
+  <h2 id="principles">编辑研究原则</h2>
+  <ul>
+    <li>先回答读者的问题，再谈推广链接。</li>
+    <li>事实写依据，没有依据就写“资料未提供”。</li>
+    <li>不使用“最快”“永久稳定”“绝对安全”之类无法证明的说法。</li>
+    <li>不编造购买经历、长期体验、用户评价或测试结果。</li>
+    <li>资料互相矛盾时公开矛盾。</li>
+  </ul>
+  <h2 id="inclusion">机场收录标准</h2>
+  <p>当前只收录站长指定推荐的 20 家，资料版本为 2026 年 12 月 3 日。收录代表进入研究范围，不代表通过了独立安全或性能审查。进入 SS 或 SSR 列表需要资料明确写出对应协议。</p>
+  <h2 id="method">推荐顺序说明</h2>
+  <p>机场的排列顺序由站长指定，是编辑推荐顺序。它不是测速排名，也没有经过统一条件下的横向测试。按价格、单价、流量排序的表格会注明排序依据。</p>
+  <h2 id="verification">协议兼容性核实标准</h2>
+  <ul>
+    <li>资料列明支持：机场资料的协议栏明确写出该协议。这是书面依据，不是本站实测。</li>
+    <li>资料未列出：没有依据；不等同于服务商声明不支持。</li>
+    <li>支持 SS、支持 Clash、支持小火箭，均不推断为支持 SSR。</li>
+    <li>客户端兼容依据来自公开项目文档与应用商店页面，核对于 {formatDate(site.sourceVerifiedAt)}。</li>
+  </ul>
+  <h2 id="tests">测速资料来源</h2>
+  <p>测试记录来自站长提供的记录与整理图，以及机场品牌方提供的检测。两类分开标注。本站没有独立实测。详见<a href="/lab/">测试档案</a>。</p>
+  <h2 id="disclosure">商业推广披露</h2>
+  <div class="note">
+    <p>本站收录机场的注册链接是站长提供的推广链接（链接中带邀请参数）。读者通过这些链接注册或购买，站长可能获得佣金或其他收益。这类链接在页面上标注，并带有 sponsored 属性。</p>
+    <p>因此，本站对机场的排列与推荐<strong>不是无利益关系的独立测评</strong>。</p>
+    <p>{site.commercialStatement || '关于站长是否拥有或运营其中某家机场、是否另有其他合作，目前尚未提供书面说明；本页将在收到后补充。'}</p>
+  </div>
+  <h2 id="updates">资料更新政策</h2>
+  <p>价格、协议、订阅政策发生变化或完成重新核实时更新，并写入<a href="/updates/">更新记录</a>。日期由编辑手动修改，不随网站构建自动刷新。页面价格与结算页不一致时，以结算页为准。</p>
+  <h2 id="correction">联系纠错</h2>
+  {site.contactEmail ? <p>请发邮件至 <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>。</p> : <p>纠错联系方式尚未公布，站长提供后会显示在这里。</p>}
+  <p>提交时请附机场名称、页面网址、认为错误的内容和依据。请遮盖订阅链接、账号和付款信息。</p>
+</Page>

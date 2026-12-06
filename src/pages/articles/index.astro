@@ -1,0 +1,29 @@
+---
+import Page from '../../layouts/Page.astro';
+import { getStats } from '../../lib/stats.ts';
+import { formatDate } from '../../data/site.ts';
+const { articles } = await getStats();
+const cats = ['年度机场选购', 'ShadowsocksR 研究', '消费决策', '年度网络研究'] as const;
+const ids = { 年度机场选购: 'buying', 'ShadowsocksR 研究': 'ssr', 消费决策: 'decision', 年度网络研究: 'network' };
+---
+
+<Page
+  title="研究文章｜机场选购、ShadowsocksR 与网络测试解读"
+  description={`${articles.length} 篇原创研究文章，分为年度机场选购、ShadowsocksR 研究、消费决策与年度网络研究四个栏目，帮助读者在购买前弄清关键问题。`}
+  h1="原创研究文章"
+  kicker="研究文章"
+  standfirst="每篇回答一个具体问题，结尾给出可以执行的结论和资料来源。"
+  toc={cats.map((c) => [ids[c], c])}
+  related={[{ href: '/faq/', label: '常见问题' }, { href: '/annual-guide/', label: '年度选购手册' }]}
+>
+  {cats.map((c) => (
+    <section>
+      <h2 id={ids[c]}>{c}</h2>
+      <ul class="index-list">
+        {articles.filter((a) => a.data.category === c).map((a) => (
+          <li><h3><a href={`/articles/${a.id}/`}>{a.data.title}</a></h3><p>{a.data.description}</p><p class="fine">更新于 {formatDate(a.data.dateModified)}</p></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Page>

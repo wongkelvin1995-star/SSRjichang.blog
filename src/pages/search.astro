@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="全站搜索｜SSR机场" description="搜索本站的机场研究档案、协议专题、研究文章与常见问题。" crumbs={[{ name: '首页', href: '/' }, { name: '全站搜索', href: '/search/' }]} noindex>
+  <div class="page-head wrap"><h1>全站搜索</h1><p class="standfirst">输入机场名称、协议或问题关键词。</p></div>
+  <div class="wrap" style="padding-block:28px 60px;max-width:900px">
+    <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+    <div id="search"></div>
+    <p id="search-error" role="status"></p>
+  </div>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (!window.PagefindUI) {
+        document.getElementById('search-error').textContent = '搜索索引只在正式构建后可用（npm run build）。';
+        return;
+      }
+      var ui = new window.PagefindUI({ element: '#search', showImages: false, showSubResults: true, resetStyles: false, translations: { placeholder: '搜索本站', zero_results: '没有找到“[SEARCH_TERM]”的结果' } });
+      var q = new URLSearchParams(location.search).get('q');
+      if (q) ui.triggerSearch(q);
+    });
+  </script>
+  <style is:global>
+    #search { --pagefind-ui-primary: #16382e; --pagefind-ui-text: #172b22; --pagefind-ui-background: #fff; --pagefind-ui-border: #d5d9cf; --pagefind-ui-tag: #e6ebe1; --pagefind-ui-border-radius: 2px; --pagefind-ui-font: var(--sans); }
+    #search input { padding-left: 54px; min-height: 64px; }
+    #search button { color: var(--forest); }
+    #search .pagefind-ui__button, #search .pagefind-ui__search-clear { background: var(--leaf); }
+  </style>
+</Base>

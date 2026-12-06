@@ -1,0 +1,8 @@
+---
+import type { Airport } from '../lib/airports.ts';
+interface Props { airport: Airport }
+const a = Astro.props.airport.data;
+const rel = a.affiliate ? 'sponsored nofollow noopener' : 'nofollow noopener';
+---
+
+<a href={a.registerUrl ?? a.website} rel={rel} target="_blank">访问品牌官网{a.affiliate ? '（推广链接）' : ''}</a>

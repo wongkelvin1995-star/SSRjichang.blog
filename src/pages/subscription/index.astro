@@ -1,0 +1,40 @@
+---
+import Page from '../../layouts/Page.astro';
+import ProtocolChecker from '../../components/tools/ProtocolChecker.astro';
+import { getAirports } from '../../lib/airports.ts';
+import { thirdPartyLabel } from '../../lib/calc.ts';
+const airports = await getAirports();
+---
+
+<Page
+  title="SS / SSR 订阅条件与客户端兼容性查询"
+  description="查询客户端对 Shadowsocks 与 ShadowsocksR 的支持依据，对照各机场第三方订阅获取条件，了解订阅链接保管与 2026 年订阅政策公告。"
+  h1="订阅获取条件与协议兼容性"
+  kicker="订阅兼容性"
+  standfirst="能不能在你的软件里用上，取决于三层：客户端、机场协议、套餐订阅。"
+  toc={[['protocol-checker', '兼容性查询器'], ['notice', '订阅政策公告'], ['conditions', '各机场订阅条件'], ['formats', '订阅格式'], ['safety', '保管订阅链接']]}
+  related={[{ href: '/protocol-comparison/', label: 'SS 与 SSR 区别' }, { href: '/articles/third-party-subscription-limits/', label: '文章：第三方订阅限制的影响' }, { href: '/articles/check-client-compatibility/', label: '文章：怎样判断客户端兼容' }]}
+>
+  <ProtocolChecker />
+
+  <h2 id="notice">订阅政策：一份需要知道的公告</h2>
+  <p>站长提供的资料中有一份收录日期为 2026 年 11 月 6 日的服务公告，称因异常流量攻击及部分节点安全事件，“暂时停止提供第三方客户端订阅链接”，推荐使用官方客户端，且无法承诺恢复时间。公告称适用于当时收录的机场。</p>
+  <p>2026 年 12 月 3 日版的各机场资料则写明可以支持 Clash、Shadowrocket 等第三方客户端，订阅链接需联系客服获取。我们的理解是：订阅不在用户中心直接提供，需要个别申请。但这是对两份资料的归纳，能否开通、何时开通，请以购买前客服的书面答复为准。</p>
+
+  <h2 id="conditions">各机场订阅条件</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th scope="col">机场</th><th scope="col">第三方订阅</th><th scope="col">条件说明</th></tr></thead>
+    <tbody>{airports.map((a) => <tr><th scope="row"><a href={`/airports/${a.id}/#subscription`}>{a.data.name}</a></th><td>{thirdPartyLabel[a.data.thirdParty]}</td><td>{a.data.subscriptionCondition}</td></tr>)}</tbody>
+  </table></div>
+
+  <h2 id="formats">订阅格式要问清</h2>
+  <p>本站收录资料大多只写“可导入 Clash、小火箭”，没有说明订阅是 ss:// 列表、SIP008 JSON 还是 Clash 配置。格式决定了哪些软件能读，SSR 节点能否保留。申请订阅时请一并询问。</p>
+
+  <h2 id="safety">订阅链接按密码对待</h2>
+  <ul>
+    <li>不要贴到论坛、群聊或在线订阅转换网站。</li>
+    <li>截图求助时遮盖链接、节点地址和账号信息。</li>
+    <li>不购买他人转卖的订阅。</li>
+    <li>怀疑泄露时在官网重置或联系客服。</li>
+  </ul>
+</Page>

@@ -1,0 +1,38 @@
+{
+  "twilight": {
+    "src": "/lab/twilight.webp",
+    "alt": "暮光加速节点延迟实测整理图（站长提供）",
+    "width": 1200,
+    "height": 1808
+  },
+  "invisible": {
+    "src": "/lab/invisible.webp",
+    "alt": "隐形人节点延迟实测整理图（站长提供）",
+    "width": 1200,
+    "height": 1803
+  },
+  "flycat": {
+    "src": "/lab/flycat.webp",
+    "alt": "飞猫云节点延迟实测整理图（站长提供）",
+    "width": 1200,
+    "height": 1717
+  },
+  "laddercloud": {
+    "src": "/lab/laddercloud.webp",
+    "alt": "梯子云节点延迟实测整理图（站长提供）",
+    "width": 1200,
+    "height": 1800
+  },
+  "flyv": {
+    "src": "/lab/flyv.webp",
+    "alt": "飞V节点延迟实测整理图（站长提供）",
+    "width": 1200,
+    "height": 1810
+  },
+  "lingdongyun": {
+    "src": "/lab/lingdongyun.webp",
+    "alt": "灵动云节点延迟实测整理图（站长提供）",
+    "width": 1200,
+    "height": 1280
+  }
+}

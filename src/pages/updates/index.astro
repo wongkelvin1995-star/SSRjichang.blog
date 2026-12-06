@@ -1,0 +1,36 @@
+---
+import Page from '../../layouts/Page.astro';
+import { updates, openIssues } from '../../data/updates.ts';
+import { site, formatDate } from '../../data/site.ts';
+---
+
+<Page
+  title="年度资料更新记录｜机场、价格、协议与纠错日志"
+  description="本站年度更新档案：记录新增研究机场、套餐价格与协议支持变化、新增文章、测试资料与已纠正的错误，并公开尚待澄清的资料问题。"
+  h1="年度更新与历史档案"
+  kicker="年度档案"
+  standfirst={`${site.contentYear} 年度内容。只记录真实发生的变更；年份只有在完成新一年度研究后才会更改。`}
+  toc={[['log', '更新记录'], ['open-issues', '待澄清事项'], ['dates', '日期含义'], ['policy', '跨年规则']]}
+  related={[{ href: '/about/#correction', label: '提交纠错' }, { href: '/research/', label: '研究缺口' }]}
+>
+  <h2 id="log">更新记录</h2>
+  <ol class="timeline">
+    {updates.map((u) => (
+      <li><time datetime={u.date}>{formatDate(u.date)}</time><div><strong>{u.type}</strong><ul>{u.items.map((i) => <li>{i.href ? <a href={i.href}>{i.text}</a> : i.text}</li>)}</ul></div></li>
+    ))}
+  </ol>
+  <h2 id="open-issues">待澄清事项</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th scope="col">对象</th><th scope="col">问题</th></tr></thead>
+    <tbody>{openIssues.map((o) => <tr><th scope="row">{o.airport}</th><td>{o.text}</td></tr>)}</tbody>
+  </table></div>
+  <h2 id="dates">日期含义</h2>
+  <dl class="facts">
+    <div><dt>首次发布</dt><dd>{formatDate(site.datePublished)}</dd></div>
+    <div><dt>最近修订</dt><dd>{formatDate(site.dateModified)}</dd></div>
+    <div><dt>站内事实最近核对</dt><dd>{formatDate(site.lastVerifiedAt)}</dd></div>
+    <div><dt>外部技术来源核对</dt><dd>{formatDate(site.sourceVerifiedAt)}</dd></div>
+  </dl>
+  <h2 id="policy">跨年规则</h2>
+  <p>首页网址长期保持不变。只有实际完成新年度的机场资料与协议研究后，才更新首页标题与年度标识；历史研究保留并注明年份。</p>
+</Page>

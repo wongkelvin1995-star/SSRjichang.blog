@@ -1,0 +1,56 @@
+---
+---
+
+<section class="tool" id="compare-tool" data-pagefind-ignore>
+  <h2>机场横向比较工具</h2>
+  <p class="fine">选择两至四个套餐（含付款周期），并排查看价格、流量、协议、限制与订阅条件。</p>
+  <div class="fields" id="cmp-selects">
+    {[1, 2, 3, 4].map((n) => <label>套餐 {n}{n > 2 && '（可选）'}<select data-cmp></select></label>)}
+  </div>
+  <div class="output" id="cmp-out" aria-live="polite"></div>
+</section>
+
+<script>
+  import { allRows, CHANGED } from '../../lib/store.ts';
+  import { optionsHtml } from '../../lib/options.ts';
+  import { escapeHtml as e, cycleLabel, supportLabel, thirdPartyLabel, monthlyEquivalent, totalTraffic, costPerGB, yuan, gb, type PlanRow } from '../../lib/calc.ts';
+
+  const selects = [...document.querySelectorAll<HTMLSelectElement>('select[data-cmp]')];
+  const out = document.getElementById('cmp-out')!;
+
+  const fields: [string, (r: PlanRow) => string][] = [
+    ['计费周期', (r) => cycleLabel[r.cycle]],
+    ['实付价格', (r) => yuan(r.price)],
+    ['折算月均', (r) => yuan(monthlyEquivalent(r.price, r.cycle))],
+    ['每月流量', (r) => gb(r.monthlyTrafficGB)],
+    ['周期总流量', (r) => gb(totalTraffic(r))],
+    ['每 GB 成本', (r) => { const c = costPerGB(r); return c === null ? '—' : `¥${c.toFixed(3)}`; }],
+    ['Shadowsocks', (r) => supportLabel[r.ss]],
+    ['ShadowsocksR', (r) => supportLabel[r.ssr]],
+    ['其他协议', (r) => e(r.otherProtocols.join('、') || '—')],
+    ['第三方订阅', (r) => thirdPartyLabel[r.thirdParty]],
+    ['订阅条件', (r) => e(r.condition || '—')],
+    ['限制', (r) => e(r.limitations.join('；') || '—')],
+    ['详情', (r) => (r.mine ? '你录入的条目' : `<a href="/airports/${e(r.slug)}/">研究档案</a>`)],
+  ];
+
+  function fill() {
+    const html = optionsHtml(allRows(), '不选择');
+    for (const s of selects) {
+      const prev = s.value;
+      s.innerHTML = html;
+      s.value = prev;
+      if (s.selectedIndex < 0) s.value = '';
+    }
+    render();
+  }
+  function render() {
+    const rows = allRows();
+    const picked = [...new Set(selects.map((s) => s.value).filter(Boolean))].map((k) => rows.find((r) => r.key === k)!).filter(Boolean);
+    if (picked.length < 2) { out.innerHTML = `<p class="fine">已选 ${picked.length} 个不同套餐，至少选择 2 个、最多 4 个。</p>`; return; }
+    out.innerHTML = `<div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">项目</th>${picked.map((r) => `<th scope="col">${e(r.brand)}<br>${e(r.plan)}</th>`).join('')}</tr></thead><tbody>${fields.map(([n, fn]) => `<tr><th scope="row">${n}</th>${picked.map((r) => `<td>${fn(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="fine">比较结果只反映填写与收录的资料，不代表速度或稳定性。</p>`;
+  }
+  selects.forEach((s) => s.addEventListener('change', render));
+  document.addEventListener(CHANGED, fill);
+  fill();
+</script>

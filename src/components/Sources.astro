@@ -1,0 +1,13 @@
+---
+import { site, formatDate } from '../data/site.ts';
+interface Props { items: { label: string; url?: string }[] }
+const { items } = Astro.props;
+---
+
+<section>
+  <h2 id="sources">资料来源</h2>
+  <ul class="fine">
+    {items.map((s) => <li>{s.url ? s.url.startsWith('/') ? <a href={s.url}>{s.label}</a> : <a href={s.url} rel="noopener" target="_blank">{s.label}</a> : s.label}</li>)}
+  </ul>
+  <p class="fine">外部资料访问核对日期：{formatDate(site.sourceVerifiedAt)}。开源项目与应用商店页面可能随时变化，请以原页面当前内容为准。</p>
+</section>

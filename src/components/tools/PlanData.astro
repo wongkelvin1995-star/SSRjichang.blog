@@ -1,0 +1,62 @@
+---
+/** 每个使用工具的页面放置一次：本站套餐数据 + 读者自录套餐面板。 */
+import { getAirports, toRows } from '../../lib/airports.ts';
+const rows = toRows(await getAirports());
+---
+
+<script type="application/json" id="plan-data" is:inline set:html={JSON.stringify(rows).replace(/</g, '\\u003c')} />
+<section class="tool" data-pagefind-ignore id="my-plans">
+  <h2>录入你正在考虑的套餐</h2>
+  <p class="fine">{`本站已收录 ${rows.length} 条套餐价格（按付款周期计）。如果你看到的结算价不同，或想比较未收录的服务，可以补充录入。`}数据只保存在你这台设备的浏览器里，不会上传。</p>
+  <form id="plan-form">
+    <div class="fields">
+      <label>服务名称<input name="brand" required maxlength="30" /></label>
+      <label>套餐名称<input name="plan" required maxlength="30" /></label>
+      <label>计费周期<select name="cycle"><option value="month">月付</option><option value="quarter">季付</option><option value="halfyear">半年付</option><option value="year">年付</option><option value="twoyear">两年付</option><option value="threeyear">三年付</option><option value="once">一次性流量包</option></select></label>
+      <label>该周期实付价格（元）<input name="price" type="number" min="0.01" step="0.01" required inputmode="decimal" /></label>
+      <label>流量（GB；周期套餐填每月，一次性填总量）<input name="traffic" type="number" min="1" step="1" inputmode="numeric" /></label>
+      <label>Shadowsocks（以你向服务商确认为准）<select name="ss"><option value="unverified">尚未确认</option><option value="confirmed">我已确认支持</option><option value="unsupported">确认不支持</option></select></label>
+      <label>ShadowsocksR<select name="ssr"><option value="unverified">尚未确认</option><option value="confirmed">我已确认支持</option><option value="unsupported">确认不支持</option></select></label>
+      <label>第三方订阅<select name="thirdParty"><option value="unknown">尚未确认</option><option value="yes">提供</option><option value="conditional">有条件提供</option><option value="no">不提供</option></select></label>
+    </div>
+    <button type="submit">加入我的套餐</button>
+  </form>
+  <div class="output" id="my-list" aria-live="polite"></div>
+</section>
+
+<script>
+  import { myRows, saveMyRows, numberOrNull, CHANGED } from '../../lib/store.ts';
+  import { escapeHtml, cycleLabel, yuan, type PlanRow, type Cycle } from '../../lib/calc.ts';
+
+  const form = document.getElementById('plan-form') as HTMLFormElement;
+  const list = document.getElementById('my-list')!;
+
+  function render() {
+    const rows = myRows();
+    list.innerHTML = rows.length
+      ? `<ul>${rows.map((r, i) => `<li>${escapeHtml(r.brand)} · ${escapeHtml(r.plan)}（${cycleLabel[r.cycle]} ${yuan(r.price)}） <button type="button" class="ghost small" data-del="${i}">删除</button></li>`).join('')}</ul>`
+      : '<p class="fine">还没有录入套餐。</p>';
+  }
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const f = new FormData(form);
+    const price = numberOrNull(f.get('price'));
+    if (!price) return;
+    const cycle = f.get('cycle') as Cycle;
+    const traffic = numberOrNull(f.get('traffic'));
+    const row: PlanRow = {
+      key: `mine:${Date.now()}`, tier: `mine:${Date.now()}`, brand: String(f.get('brand')).trim(), slug: '', plan: String(f.get('plan')).trim(), cycle, price,
+      monthlyTrafficGB: cycle === 'once' ? null : traffic, totalTrafficGB: cycle === 'once' ? traffic : null,
+      ss: f.get('ss') as PlanRow['ss'], ssr: f.get('ssr') as PlanRow['ssr'], otherProtocols: [],
+      thirdParty: f.get('thirdParty') as PlanRow['thirdParty'], condition: '', limitations: [], coupons: [], suitableFor: '', mine: true,
+    };
+    if (saveMyRows([...myRows(), row])) form.reset();
+    else list.textContent = '浏览器禁止了本地存储，无法保存。';
+  });
+  list.addEventListener('click', (ev) => {
+    const i = (ev.target as HTMLElement).dataset.del;
+    if (i !== undefined) saveMyRows(myRows().filter((_, n) => n !== Number(i)));
+  });
+  document.addEventListener(CHANGED, render);
+  render();
+</script>

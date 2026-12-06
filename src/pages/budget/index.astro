@@ -1,0 +1,43 @@
+---
+import Page from '../../layouts/Page.astro';
+import PlanData from '../../components/tools/PlanData.astro';
+import BudgetMatcher from '../../components/tools/BudgetMatcher.astro';
+import RowsTable from '../../components/RowsTable.astro';
+import { getAirports, toRows } from '../../lib/airports.ts';
+import { underBudget, yearPacks } from '../../lib/insights.ts';
+const airports = await getAirports();
+const allCheap = toRows(airports).filter((r) => r.cycle === 'month' && r.price <= 20).sort((a, b) => a.price - b.price);
+---
+
+<Page
+  title="低预算机场选择指南｜月付 20 元以内与年付小包"
+  description="预算有限时怎么选机场：用预算匹配器按金额和流量查询，查看月付二十元以内档位与年付小包，了解低价方案的单价陷阱和付款风险。"
+  h1="低预算机场选择：少花钱，也别买错"
+  kicker="预算选择"
+  standfirst="“便宜”有两种：一次付得少，或每 GB 单价低。两者经常不是同一个套餐。"
+  isArticle
+  toc={[['budget-matcher', '预算匹配器'], ['month', '月付 ¥20 以内'], ['year', '年付小包'], ['trap', '低价的几个陷阱'], ['my-plans', '录入自己的套餐']]}
+  related={[{ href: '/high-traffic/', label: '大流量选择' }, { href: '/compare/', label: '套餐对比' }, { href: '/articles/choose-ss-airport-on-budget/', label: '文章：预算有限时怎么挑 SS 机场' }]}
+>
+  <BudgetMatcher budget={20} traffic={100} />
+
+  <h2 id="month">月付 ¥20 以内</h2>
+  <h3>资料列明 Shadowsocks 的档位</h3>
+  <RowsTable rows={underBudget(airports, 20)} label="SS 机场月付二十元以内" />
+  <h3>全部协议</h3>
+  <RowsTable rows={allCheap} label="全部月付二十元以内" />
+
+  <h2 id="year">年付小包（SS）</h2>
+  <RowsTable rows={yearPacks(airports)} label="SS 年付小包" />
+  <p>折合每月只有几元到十元左右，但需要一次付清全年。适合用量稳定、且已经试过服务的人。</p>
+
+  <h2 id="trap">低价方案的几个陷阱</h2>
+  <ul>
+    <li>流量太小，提前用完后要买重置包，实际月支出翻倍。</li>
+    <li>限时档不是长期价格，续费时可能没有同款。</li>
+    <li>低价档的线路等级可能与高价档不同，例如梯子云初阶为基础中转。</li>
+    <li>优惠码常不适用于年付小包。</li>
+    <li>长周期预付遇到服务变化时，退款未必有保障。</li>
+  </ul>
+  <PlanData />
+</Page>

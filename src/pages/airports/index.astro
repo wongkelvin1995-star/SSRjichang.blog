@@ -1,0 +1,35 @@
+---
+import Page from '../../layouts/Page.astro';
+import { getAirports, classify, entryPrices } from '../../lib/airports.ts';
+import { monthlyEquivalent, yuan, gb } from '../../lib/calc.ts';
+const airports = await getAirports();
+---
+
+<Page
+  title="机场研究资料库｜20 家机场协议、价格与限制档案"
+  description="本站收录机场的研究资料库：逐家列出协议归类、入门价格、对应流量、纳入理由与主要限制，按站长指定的编辑顺序排列，附独立品牌档案。"
+  h1="机场研究资料库"
+  kicker="机场研究"
+  standfirst={`收录 ${airports.length} 家。每一条先说为什么纳入、再说限制在哪里。排列顺序由站长指定，不代表速度或稳定性名次。`}
+  related={[{ href: '/compare/', label: '套餐横向比较' }, { href: '/shadowsocks-airports/', label: 'Shadowsocks 机场' }, { href: '/about/#method', label: '推荐顺序说明' }]}
+  toc={airports.map((a) => [a.id, a.data.name])}
+>
+  <div class="compact">
+    {airports.map((a) => {
+      const p = entryPrices(a);
+      return (
+        <section class="dossier">
+          <h2 id={a.id} style="margin:0 0 6px;padding:0;border:0">{a.data.name}</h2>
+          <p><span class="tag">{classify(a.data)}</span>{a.data.nameEn && <span class="fine">{a.data.nameEn}</span>}</p>
+          <p>{a.data.intro}</p>
+          <dl class="facts">
+            <div><dt>最低月付</dt><dd>{p.month ? `${yuan(p.month.price)}／${gb(p.month.monthlyTrafficGB)}` : '无普通月付档'}</dd></div>
+            <div><dt>年付折算起</dt><dd>{p.year ? `${yuan(monthlyEquivalent(p.year.price, 'year'))}（年付 ${yuan(p.year.price)}，${gb(p.year.monthlyTrafficGB)}/月）` : '资料未列年付价'}</dd></div>
+          </dl>
+          <p><strong>主要限制：</strong>{a.data.limitations[0]}</p>
+          <div class="links"><a href={`/airports/${a.id}/`}>阅读{a.data.name}完整研究档案</a></div>
+        </section>
+      );
+    })}
+  </div>
+</Page>
