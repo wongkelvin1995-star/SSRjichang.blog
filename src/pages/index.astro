@@ -9,6 +9,8 @@ import { classify, entryPrices } from '../lib/airports.ts';
 import { underBudget, bestValuePerBrand, highTraffic, yearPacks } from '../lib/insights.ts';
 import { monthlyEquivalent, yuan, gb } from '../lib/calc.ts';
 import { faqGroups } from '../data/faq.ts';
+import VerifyBadges from '../components/VerifyBadges.astro';
+import VerifyNote from '../components/VerifyNote.astro';
 import { updates } from '../data/updates.ts';
 
 const { airports, ssList, ssrList, tests, articles, faqStats } = await getStats();
@@ -16,6 +18,8 @@ const total = airports.length;
 const faqs = faqGroups(faqStats).flatMap((g) => g.items);
 const homeFaq = [0, 4, 7, 8, 15, 35].map((i) => faqs[i]);
 const featured = ssList.slice(0, 3);
+// 其余机场按站长指定顺序以精简档案全部列出
+const others = airports.filter((a) => !featured.includes(a));
 ---
 
 <Base title={homeSeo.title} description={homeSeo.description} schema={[websiteLd(homeSeo.description)]}>
@@ -73,6 +77,7 @@ const featured = ssList.slice(0, 3);
             return (
               <li>
                 <h3><a href={`/airports/${a.id}/`}>{a.data.name}</a></h3>
+                <p style="margin-bottom:6px"><VerifyBadges airport={a} /></p>
                 <p>{a.data.whyIncluded}</p>
                 <p class="fine">{p.month && <>月付起 {yuan(p.month.price)}／{gb(p.month.monthlyTrafficGB)}　</>}适合：{a.data.suitableFor[0]}</p>
               </li>
@@ -101,9 +106,10 @@ const featured = ssList.slice(0, 3);
     <section class="band wrap" id="research-list">
       <div class="band-head"><h2>{site.contentYear} 年度综合研究名单</h2><p>全部 {total} 家。序号是站长指定的编辑顺序，不是测速名次。</p></div>
       <div class="band-body">
+        <VerifyNote compact />
         <div class="table-scroll" tabindex="0" role="region" aria-label="年度研究名单">
           <table>
-            <thead><tr><th scope="col" class="num">序</th><th scope="col">机场</th><th scope="col">协议归类</th><th scope="col" class="num">最低月付</th><th scope="col" class="num">年付折算起</th></tr></thead>
+            <thead><tr><th scope="col" class="num">序</th><th scope="col">机场</th><th scope="col">协议归类</th><th scope="col" class="num">最低月付</th><th scope="col" class="num">年付折算起</th><th scope="col">资料核实</th></tr></thead>
             <tbody>
               {airports.map((a) => {
                 const p = entryPrices(a);
@@ -114,6 +120,7 @@ const featured = ssList.slice(0, 3);
                     <td>{classify(a.data)}</td>
                     <td class="num">{p.month ? <>{yuan(p.month.price)}<br /><span class="fine">{gb(p.month.monthlyTrafficGB)}・{p.month.plan}</span></> : '—'}</td>
                     <td class="num">{p.year ? <>{yuan(monthlyEquivalent(p.year.price, 'year'))}<br /><span class="fine">年付 {yuan(p.year.price)}・{gb(p.year.monthlyTrafficGB)}/月</span></> : '—'}</td>
+                    <td><VerifyBadges airport={a} count /></td>
                   </tr>
                 );
               })}
@@ -136,9 +143,14 @@ const featured = ssList.slice(0, 3);
     </section>
 
     <section class="band wrap" id="dossiers">
-      <div class="band-head"><h2>品牌研究档案</h2><p>节选编辑顺序靠前、且列明 SS 的三家。其余见机场资料库。</p></div>
+      <div class="band-head"><h2>品牌研究档案</h2><p>全部 {total} 家。前三家（编辑顺序靠前且列明 SS）为完整档案，其余 {others.length} 家按站长指定顺序列出精简档案。</p></div>
       <div class="band-body">
+        <p class="dossier-index">
+          {[...featured, ...others].map((a) => <a href={`#dossier-${a.id}`}>{a.data.name}</a>)}
+        </p>
         {featured.map((a) => <Dossier airport={a} />)}
+        <h3 style="margin:8px 0 18px">其余机场研究档案</h3>
+        {others.map((a) => <Dossier airport={a} compact />)}
         <p><a href="/airports/">查看全部 {total} 家机场研究资料库</a></p>
       </div>
     </section>

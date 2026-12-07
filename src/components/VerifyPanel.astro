@@ -1,0 +1,36 @@
+---
+import type { Airport } from '../lib/airports.ts';
+import { itemLabels, stateLabel, badge } from '../lib/verify.ts';
+import { formatDate } from '../data/site.ts';
+import VerifyBadges from './VerifyBadges.astro';
+import VerifyNote from './VerifyNote.astro';
+
+interface Props { airport: Airport }
+const { airport } = Astro.props;
+const v = airport.data.verification;
+const keys = Object.keys(itemLabels) as (keyof typeof itemLabels)[];
+---
+
+<div class="vpanel">
+  <p><VerifyBadges airport={airport} count /></p>
+  <p class="fine">核实日期：<time datetime={v.verifiedAt}>{formatDate(v.verifiedAt)}</time>（本轮人工核实的实际日期，页面刷新不会改变）。已核实 {v.verifiedCount} 项，共 {v.totalCount} 项。</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="核实明细，可左右滚动">
+    <table class="vtable">
+      <thead><tr><th scope="col">核实项目</th><th scope="col">状态</th><th scope="col">依据</th><th scope="col">说明</th></tr></thead>
+      <tbody>
+        {keys.map((k) => {
+          const it = v.items[k];
+          return (
+            <tr>
+              <th scope="row">{itemLabels[k]}</th>
+              <td><Fragment set:html={badge(it.status, stateLabel[it.status])} /></td>
+              <td>{it.sources.length ? it.sources.join('；') : '无'}</td>
+              <td>{it.note}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <VerifyNote />
+</div>

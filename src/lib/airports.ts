@@ -55,6 +55,8 @@ export function toRows(airports: Airport[]): PlanRow[] {
           limitations: a.data.limitations,
           coupons: a.data.coupons.map((c) => c.code),
           suitableFor: a.data.suitableFor[0],
+          vPrice: a.data.verification.pricingVerified ? 'verified' : a.data.verification.items.pricing.status === 'verified' ? 'stale' : a.data.verification.items.pricing.status,
+          vSite: a.data.verification.items.officialWebsite.status,
         })),
     ),
   );

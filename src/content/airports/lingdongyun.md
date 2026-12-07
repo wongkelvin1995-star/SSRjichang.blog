@@ -210,8 +210,130 @@
   ],
   "sourceFile": "01_灵动云.md",
   "datePublished": "2026-12-05",
-  "dateModified": "2026-12-05",
-  "sourceVerifiedAt": "2026-12-03"
+  "dateModified": "2026-12-07",
+  "sourceVerifiedAt": "2026-12-03",
+  "verification": {
+    "verificationStatus": "verified",
+    "verifiedCount": 13,
+    "totalCount": 14,
+    "officialWebsiteVerified": true,
+    "pricingVerified": true,
+    "operationalStatus": "normal",
+    "protocolVerified": true,
+    "clientVerified": true,
+    "speedTestVerified": "owner",
+    "couponVerified": true,
+    "verifiedAt": "2026-12-07",
+    "verificationSource": [
+      "站长资料（2026-12-03 版）",
+      "本站入口访问检查（2026-12-07）",
+      "站长实测记录（2026-11-29）",
+      "站长确认（2026-12-07）",
+      "站长实测记录（2026-11-10）"
+    ],
+    "items": {
+      "brand": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "品牌名称、定位与推广入口来自站长资料。"
+      },
+      "officialWebsite": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）",
+          "本站入口访问检查（2026-12-07）"
+        ],
+        "note": "站长提供并确认的入口；页面标题含品牌名“灵动云 线路检测”。"
+      },
+      "entryLink": {
+        "status": "verified",
+        "sources": [
+          "本站入口访问检查（2026-12-07）"
+        ],
+        "note": "varnexa.lingdongaff.com 返回 200。检查不带推广参数、不登录。"
+      },
+      "pricing": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "29 个价格已与原始资料逐项比对一致。部分长周期只给折扣约数，未列入价格表。以官网结算页为准。"
+      },
+      "traffic": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "各档位流量与原始资料一致（独享定制类按需报价的除外）。"
+      },
+      "operation": {
+        "status": "verified",
+        "sources": [
+          "站长实测记录（2026-11-29）",
+          "本站入口访问检查（2026-12-07）"
+        ],
+        "note": "最近一次站长记录为 2026-11-29，距核实日 8 天，入口可访问。"
+      },
+      "nodes": {
+        "status": "verified",
+        "sources": [
+          "站长实测记录（2026-11-29）",
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "实测图节点总数 60 与资料一致。线路类型（IEPL/IPLC 等）为品牌标注，未经独立核验。"
+      },
+      "protocol": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "资料列明：Shadowsocks。资料未列出 ShadowsocksR。 现有测试记录没有覆盖 Shadowsocks 节点。"
+      },
+      "client": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "官方客户端支持：Windows、macOS、Android、iOS。"
+      },
+      "thirdParty": {
+        "status": "verified",
+        "sources": [
+          "站长确认（2026-12-07）"
+        ],
+        "note": "联系客服申请订阅链接（品牌概述另称申请渠道面向符合条件的高流量套餐，低档套餐请先问清）。"
+      },
+      "coupon": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "ld888：折扣：8 折；适用套餐：拂风、驭浪、破晓、凌霄四档周期套餐（含长周期）；不适用：穿云、不限时流量包、至尊私人定制。以结算页实付为准。"
+      },
+      "payment": {
+        "status": "unverified",
+        "sources": [],
+        "note": "资料未列出付款方式。"
+      },
+      "support": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "资料列出客服渠道。"
+      },
+      "speedTest": {
+        "status": "verified",
+        "sources": [
+          "站长实测记录（2026-11-29）",
+          "站长实测记录（2026-11-10）"
+        ],
+        "note": "站长实测 · 已记录 3 条；最近 2026-11-29。仅反映当时条件。"
+      }
+    }
+  }
 }
 ---
 

@@ -1,6 +1,22 @@
 /** 真实更新日志：只记录实际发生的变更。新增条目写在最前面。 */
 export const updates: { date: string; type: string; items: { text: string; href?: string }[] }[] = [
   {
+    date: '2026-12-07',
+    type: '资料核实升级',
+    items: [
+      { text: '为每家机场建立 14 项资料核实状态（已核实 / 待更新 / 待核实），写明依据与核实日期。', href: '/airports/' },
+      { text: '对 20 家机场入口做只读可访问性检查：全部可打开；飞猫云推广入口跳转到不同域名，标为待更新。', href: '/airports/flycat/#verification' },
+      { text: '站长确认飞猫云官网为 feimaoyun.top，官网标为已核实；推广注册入口的跳转域名随后也经站长确认。', href: '/airports/flycat/#verification' },
+      { text: '站长确认飞猫云全部资料：推广入口跳转域名、总节点 63 个、客户端支持、付款方式与客服渠道等均更新为已核实。', href: '/airports/flycat/#verification' },
+      { text: '站长确认唯兔云全部资料（运营状态、节点、第三方订阅、测速资料）；测速数据仍为品牌方 5 月记录。', href: '/airports/onlyrabbit/#verification' },
+      { text: '站长确认灵猫网络全部资料；测速数据仍为品牌方 7 月记录。', href: '/airports/civet/#verification' },
+      { text: '站长确认全部 20 个品牌正常运营；没有测速记录的品牌，测速资料标为待更新。', href: '/airports/' },
+      { text: '站长确认其余品牌的节点与订阅资料；有品牌方测速记录的机场标为品牌方测速已核实。', href: '/airports/' },
+      { text: '价格核实：Sogo云年付价高于两次半年付，列为待核实。', href: '/airports/sogocloud/#verification' },
+      { text: '第三方订阅：经站长确认，除 Sogo云（资料表述矛盾）外均标为已核实，条件为购买后联系客服开通。', href: '/subscription/#conditions' },
+    ],
+  },
+  {
     date: '2026-12-05',
     type: '首次发布',
     items: [
@@ -17,10 +33,10 @@ export const updates: { date: string; type: string; items: { text: string; href?
 
 export const openIssues = [
   { airport: 'Sogo云', text: '品牌概述称只能使用官方客户端，设备栏称可联系客服获取订阅链接；基础版与顶配版年付价高于连续两次半年付。' },
-  { airport: '飞猫云', text: '列出的地区多于给出节点数的地区；总节点 63 个，午间实测套餐列表为 19 个。' },
-  { airport: '唯兔云', text: '品牌概述称统一使用官方客户端，设备栏称可联系客服开通第三方客户端；2026 年 5 月测速的节点构成与现行资料不同。' },
+  { airport: '飞猫云', text: '分地区节点数只给出六个地区（合计 63 个），资料另列的其他地区未给出节点数。' },
   { airport: '梯子云', text: '资料写日本节点 10 个，下午时段记录只识别出 1 个且超时。' },
-  { airport: '灵动云', text: '设备栏写可联系客服获取订阅链接，品牌概述写订阅申请渠道面向符合条件的高流量套餐。' },
   { airport: '浪网', text: '是否限速资料未说明；22:00–23:00 节点实测尚未提供。' },
-  { airport: '全部', text: '2026-11-06 的公告称暂停直接提供第三方订阅链接，12 月 3 日版资料称可联系客服获取。以购买前的客服书面答复为准。' },
+  { airport: '灵动云、微风网络、飞V', text: '资料未列出付款方式。' },
+  { airport: '微风网络、大佬云', text: '资料只写客服时间，未写客服渠道。' },
+  { airport: '隐形人、梯子云、光速云', text: '优惠码未注明折扣比例与适用范围。' },
 ];

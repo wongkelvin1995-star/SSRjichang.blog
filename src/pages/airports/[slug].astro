@@ -4,6 +4,7 @@ import Page from '../../layouts/Page.astro';
 import AirportLink from '../../components/AirportLink.astro';
 import TestRecord from '../../components/TestRecord.astro';
 import Sources from '../../components/Sources.astro';
+import VerifyPanel from '../../components/VerifyPanel.astro';
 import { getAirports, classify, toRows, entryPrices, type Airport } from '../../lib/airports.ts';
 import { cycleLabel, monthlyEquivalent, costPerGB, yuan, gb, thirdPartyLabel, supportLabel, type PlanRow } from '../../lib/calc.ts';
 import { formatDate } from '../../data/site.ts';
@@ -40,11 +41,14 @@ const others = (await getAirports()).filter((x) => x.id !== airport.id && x.data
   published={a.datePublished}
   modified={a.dateModified}
   crumbs={[{ name: '首页', href: '/' }, { name: '机场研究', href: '/airports/' }, { name: a.name, href: `/airports/${airport.id}/` }]}
-  toc={[['why', '为什么纳入研究'], ['protocol', 'SS 与 SSR 支持'], ['plans', '套餐与流量'], ['lines', '线路与节点'], ['subscription', '订阅与客户端'], ['fit', '适合与限制'], ['analysis', '编辑分析'], ['tests', '测试记录'], ['before', '购买前注意'], ['verdict', '研究结论'], ['sources', '资料来源']]}
+  toc={[['verification', '资料核实状态'], ['why', '为什么纳入研究'], ['protocol', 'SS 与 SSR 支持'], ['plans', '套餐与流量'], ['lines', '线路与节点'], ['subscription', '订阅与客户端'], ['fit', '适合与限制'], ['analysis', '编辑分析'], ['tests', '测试记录'], ['before', '购买前注意'], ['verdict', '研究结论'], ['sources', '资料来源']]}
   related={[...others.map((x) => ({ href: `/airports/${x.id}/`, label: `${x.data.name}研究档案` })), { href: '/compare/', label: '套餐横向比较' }]}
 >
   <p><span class="tag">{classify(a)}</span><span class="tag">编辑顺序第 {a.order} 位（站长指定）</span>{a.founded && <span class="tag">资料记载成立：{a.founded}</span>}</p>
   <p><AirportLink airport={airport} />　<span class="fine">通过推广链接注册购买，站长可能获得收益。</span></p>
+
+  <h2 id="verification">资料核实状态</h2>
+  <VerifyPanel airport={airport} />
 
   <h2 id="why">为什么将它纳入年度研究？</h2>
   <p>{a.whyIncluded}</p>

@@ -3,6 +3,7 @@ import Page from '../../layouts/Page.astro';
 import ProtocolChecker from '../../components/tools/ProtocolChecker.astro';
 import { getAirports } from '../../lib/airports.ts';
 import { thirdPartyLabel } from '../../lib/calc.ts';
+import { badge, stateLabel } from '../../lib/verify.ts';
 const airports = await getAirports();
 ---
 
@@ -19,12 +20,12 @@ const airports = await getAirports();
 
   <h2 id="notice">订阅政策：一份需要知道的公告</h2>
   <p>站长提供的资料中有一份收录日期为 2026 年 11 月 6 日的服务公告，称因异常流量攻击及部分节点安全事件，“暂时停止提供第三方客户端订阅链接”，推荐使用官方客户端，且无法承诺恢复时间。公告称适用于当时收录的机场。</p>
-  <p>2026 年 12 月 3 日版的各机场资料则写明可以支持 Clash、Shadowrocket 等第三方客户端，订阅链接需联系客服获取。我们的理解是：订阅不在用户中心直接提供，需要个别申请。但这是对两份资料的归纳，能否开通、何时开通，请以购买前客服的书面答复为准。</p>
+  <p>2026 年 12 月 3 日版的各机场资料则写明可以支持 Clash、Shadowrocket 等第三方客户端，订阅链接需联系客服获取。我们的理解是：订阅不在用户中心直接提供，需要个别申请。站长于 2026 年 12 月 7 日确认，除 Sogo云（其资料另称只能使用官方客户端）外，收录机场可在购买套餐后联系客服开通订阅。政策可能再次变化，付款前仍建议向客服确认。</p>
 
   <h2 id="conditions">各机场订阅条件</h2>
   <div class="table-scroll"><table>
-    <thead><tr><th scope="col">机场</th><th scope="col">第三方订阅</th><th scope="col">条件说明</th></tr></thead>
-    <tbody>{airports.map((a) => <tr><th scope="row"><a href={`/airports/${a.id}/#subscription`}>{a.data.name}</a></th><td>{thirdPartyLabel[a.data.thirdParty]}</td><td>{a.data.subscriptionCondition}</td></tr>)}</tbody>
+    <thead><tr><th scope="col">机场</th><th scope="col">第三方订阅</th><th scope="col">条件说明</th><th scope="col">核实状态</th></tr></thead>
+    <tbody>{airports.map((a) => <tr><th scope="row"><a href={`/airports/${a.id}/#subscription`}>{a.data.name}</a></th><td>{thirdPartyLabel[a.data.thirdParty]}</td><td>{a.data.subscriptionCondition}</td><td><Fragment set:html={badge(a.data.verification.items.thirdParty.status, stateLabel[a.data.verification.items.thirdParty.status])} /></td></tr>)}</tbody>
   </table></div>
 
   <h2 id="formats">订阅格式要问清</h2>

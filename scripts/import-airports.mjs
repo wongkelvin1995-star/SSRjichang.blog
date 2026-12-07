@@ -7,6 +7,8 @@
  */
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import editorial from '../src/data/editorial/airports.mjs';
+import verificationOverrides, { approvedRedirects, operatingConfirmed } from '../src/data/editorial/verification.mjs';
+import { buildVerification } from './verification-rules.mjs';
 
 const SRC = 'data/airport-md';
 const OUT = 'src/content/airports';
@@ -14,6 +16,9 @@ const TESTS = 'src/content/tests';
 /** 资料版本日期（00_总目录.md 标注的更新日期） */
 const SOURCE_DATE = '2026-12-03';
 const TODAY = '2026-12-05';
+/** 本轮品牌资料核实的实际日期；只在人工完成新一轮核实（并重新运行 check-links.mjs）后修改 */
+const VERIFIED_AT = '2026-12-07';
+const linkChecks = JSON.parse(readFileSync('data/link-checks.json', 'utf8'));
 
 for (const d of [OUT, TESTS]) {
   mkdirSync(d, { recursive: true });
@@ -164,12 +169,12 @@ for (const file of files) {
   const clean = (lines = []) => lines.map((l) => l.trim()).filter((l) => l && !/^防骗提醒/.test(l));
   const tests = parseTests(s['十'] ?? [], ed.slug, name, file);
 
-  emit(`${OUT}/${ed.slug}.md`, {
+  const airportData = {
     name,
     nameEn: kv(basic, '英文名').replace(/^—$/, ''),
     order: Number(no),
     intro: ed.intro,
-    website: official || aff,
+    website: ed.officialSite || official || aff,
     registerUrl: aff,
     affiliate: true,
     founded: kv(basic, '成立时间') || (text.match(/成立于 (\d{4} 年 \d+ 月)/)?.[1] ?? ''),
@@ -193,16 +198,26 @@ for (const file of files) {
     thirdParty: ed.thirdParty,
     subscriptionCondition: ed.thirdPartyNote,
     streaming: clean(s['六']),
-    service: clean(s['八']),
+    service: [...clean(s['八']), ...(ed.serviceConfirmed ?? [])],
     sources: [
       { label: `站长提供的机场资料《${file}》（${SOURCE_DATE} 版）`, type: 'owner' },
       ...(tests.some((t) => t.origin === 'vendor') ? [{ label: '资料内附的品牌方检测记录', type: 'vendor' }] : []),
     ],
     sourceFile: file,
     datePublished: TODAY,
-    dateModified: TODAY,
+    dateModified: VERIFIED_AT,
     sourceVerifiedAt: SOURCE_DATE,
-  }, ed.body);
+  };
+  const platforms = kv(s['五'], '支持系统') || text.match(/支持\s*([A-Za-z、]+?)\s*四大平台/)?.[1] || '';
+  airportData.verification = buildVerification({
+    slug: ed.slug, data: airportData, tests, today: VERIFIED_AT, sourceDate: SOURCE_DATE, linkCheckedDate: linkChecks.checkedDate,
+    link: linkChecks.results.filter((r) => r.slug === ed.slug),
+    md: { platforms, hasPayment: !!kv(s['八'], '付款方式'), hasChannel: !!kv(s['八'], '客服渠道'), hasSupportTime: !!kv(s['八'], '客服时间') },
+    overrides: verificationOverrides[ed.slug] ?? {},
+    approvedRedirects: approvedRedirects[ed.slug] ?? [],
+    operatingConfirmed,
+  });
+  emit(`${OUT}/${ed.slug}.md`, airportData, ed.body);
   nAir++; nTier += plans.length;
 
   tests.forEach((t, i) => {

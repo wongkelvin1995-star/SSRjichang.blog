@@ -3,6 +3,10 @@ import type { Airport } from '../lib/airports.ts';
 interface Props { airport: Airport }
 const a = Astro.props.airport.data;
 const rel = a.affiliate ? 'sponsored nofollow noopener' : 'nofollow noopener';
+// 有独立官网域名时，推广链接称为“注册入口”，与官网区分开
+const separate = !!a.registerUrl && new URL(a.website).host !== new URL(a.registerUrl).host;
 ---
 
-<a href={a.registerUrl ?? a.website} rel={rel} target="_blank">访问品牌官网{a.affiliate ? '（推广链接）' : ''}</a>
+<a href={a.registerUrl ?? a.website} rel={rel} target="_blank">{separate ? '前往注册入口' : '访问品牌官网'}{a.affiliate ? '（推广链接）' : ''}</a>
+{separate && <span aria-hidden="true">　·　</span>}
+{separate && <a href={a.website} rel="nofollow noopener" target="_blank">官网 {new URL(a.website).host}</a>}

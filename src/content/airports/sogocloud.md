@@ -193,8 +193,125 @@
   ],
   "sourceFile": "17_Sogo云.md",
   "datePublished": "2026-12-05",
-  "dateModified": "2026-12-05",
-  "sourceVerifiedAt": "2026-12-03"
+  "dateModified": "2026-12-07",
+  "sourceVerifiedAt": "2026-12-03",
+  "verification": {
+    "verificationStatus": "pending",
+    "verifiedCount": 11,
+    "totalCount": 14,
+    "officialWebsiteVerified": true,
+    "pricingVerified": false,
+    "operationalStatus": "normal",
+    "protocolVerified": true,
+    "clientVerified": true,
+    "speedTestVerified": "none",
+    "couponVerified": true,
+    "verifiedAt": "2026-12-07",
+    "verificationSource": [
+      "站长资料（2026-12-03 版）",
+      "本站入口访问检查（2026-12-07）",
+      "站长确认（2026-12-07）"
+    ],
+    "items": {
+      "brand": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "品牌名称、定位与推广入口来自站长资料。"
+      },
+      "officialWebsite": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）",
+          "本站入口访问检查（2026-12-07）"
+        ],
+        "note": "站长提供并确认的入口；页面标题不含品牌名，品牌归属依据站长确认。"
+      },
+      "entryLink": {
+        "status": "verified",
+        "sources": [
+          "本站入口访问检查（2026-12-07）"
+        ],
+        "note": "wzjc.sogoyunaff.cc 返回 200。检查不带推广参数、不登录。"
+      },
+      "pricing": {
+        "status": "unverified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "资料内价格出现异常，需站长确认：基础版：year价 ¥250 高于 2 个halfyear价合计 ¥240；顶配版：year价 ¥1750 高于 2 个halfyear价合计 ¥1740。"
+      },
+      "traffic": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "各档位流量与原始资料一致（独享定制类按需报价的除外）。"
+      },
+      "operation": {
+        "status": "verified",
+        "sources": [
+          "站长确认（2026-12-07）"
+        ],
+        "note": "站长确认品牌正常运营。暂无测试记录。"
+      },
+      "nodes": {
+        "status": "verified",
+        "sources": [
+          "站长确认（2026-12-07）"
+        ],
+        "note": "站长确认节点资料：55 个节点。暂无测速记录可对照。线路类型为品牌标注。"
+      },
+      "protocol": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "资料列明：Shadowsocks、VLESS。资料未列出 ShadowsocksR。 现有测试记录没有覆盖 Shadowsocks 节点。"
+      },
+      "client": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "官方客户端支持：Windows、macOS、iOS、Android、主流软路由。"
+      },
+      "thirdParty": {
+        "status": "unverified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "资料内部矛盾：概述称只能用官方客户端，设备栏称可联系客服获取订阅"
+      },
+      "coupon": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "SOGO10000：折扣：9 折。以结算页实付为准。"
+      },
+      "payment": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "资料列出付款方式。"
+      },
+      "support": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "资料列出客服渠道。"
+      },
+      "speedTest": {
+        "status": "stale",
+        "sources": [],
+        "note": "暂无任何测速记录，待补充。"
+      }
+    }
+  }
 }
 ---
 

@@ -2,6 +2,8 @@
 import Page from '../../layouts/Page.astro';
 import { getAirports, classify, entryPrices } from '../../lib/airports.ts';
 import { monthlyEquivalent, yuan, gb } from '../../lib/calc.ts';
+import VerifyBadges from '../../components/VerifyBadges.astro';
+import VerifyNote from '../../components/VerifyNote.astro';
 const airports = await getAirports();
 ---
 
@@ -14,6 +16,7 @@ const airports = await getAirports();
   related={[{ href: '/compare/', label: '套餐横向比较' }, { href: '/shadowsocks-airports/', label: 'Shadowsocks 机场' }, { href: '/about/#method', label: '推荐顺序说明' }]}
   toc={airports.map((a) => [a.id, a.data.name])}
 >
+  <VerifyNote />
   <div class="compact">
     {airports.map((a) => {
       const p = entryPrices(a);
@@ -21,6 +24,7 @@ const airports = await getAirports();
         <section class="dossier">
           <h2 id={a.id} style="margin:0 0 6px;padding:0;border:0">{a.data.name}</h2>
           <p><span class="tag">{classify(a.data)}</span>{a.data.nameEn && <span class="fine">{a.data.nameEn}</span>}</p>
+          <p style="margin:0 0 8px"><VerifyBadges airport={a} count /></p>
           <p>{a.data.intro}</p>
           <dl class="facts">
             <div><dt>最低月付</dt><dd>{p.month ? `${yuan(p.month.price)}／${gb(p.month.monthlyTrafficGB)}` : '无普通月付档'}</dd></div>

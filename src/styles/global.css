@@ -238,3 +238,33 @@ legend { font-size: 13.5px; color: var(--muted); padding: 0; }
 #plan-table td:nth-child(12) { min-width: 190px; }
 #plan-table td:nth-child(14) { min-width: 200px; }
 #plan-table th[scope='row'], #plan-table td:nth-child(2) { min-width: 100px; }
+
+/* 资料核实状态：简洁标签，非第三方认证 */
+.vrow { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+.vbadge { display: inline-flex; align-items: center; gap: 4px; font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif; font-size: 12.5px; font-weight: 500; line-height: 1.5; padding: 1px 8px 1px 6px; border-radius: 3px; border: 1px solid transparent; white-space: nowrap; }
+.vbadge .vi { flex: none; }
+.vbadge.v-verified { color: #1d6b3d; background: #e8f3ec; border-color: #bcdcc7; }
+.vbadge.v-stale { color: #8a4f00; background: #fdf1dc; border-color: #efd29b; }
+.vbadge.v-unverified { color: #555f58; background: #eff1ed; border-color: #d5d9cf; }
+.vnote { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif; font-size: 14px; line-height: 1.7; color: var(--muted); border-left: 3px solid var(--sage); background: var(--sheet); padding: 10px 16px; margin: 14px 0 22px; }
+.vnote.compact { font-size: 13px; padding: 8px 14px; margin: 10px 0 16px; }
+.vnote .vnote-more { display: block; margin-top: 4px; }
+.vpanel { margin: 0 0 8px; font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif; }
+.vtable { font-size: 14px; line-height: 1.65; }
+.vtable th[scope='row'] { white-space: nowrap; font-weight: 600; }
+.vtable { min-width: 760px; }
+.vtable td:nth-child(3) { min-width: 180px; }
+.vtable td:nth-child(4) { min-width: 260px; }
+#plan-table th[scope='row'] .vrow { margin-top: 4px; }
+#plan-table th[scope='row'] { min-width: 150px; }
+.dossier-head .vrow, .compact .vrow { margin-top: 2px; }
+@media (max-width: 600px) { .vbadge { font-size: 12px; padding: 0 6px 0 5px; } .vnote { font-size: 13.5px; } }
+
+/* 年度研究名单列较多：占满整行，保证“资料核实”列可见 */
+#research-list.band { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+#research-list td:last-child { min-width: 230px; }
+
+.dossier-index { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14.5px; margin-bottom: 22px; }
+.dossier { scroll-margin-top: 16px; }
+/* 链接行本身有间距，不需要分隔点 */
+.links span[aria-hidden] { display: none; }

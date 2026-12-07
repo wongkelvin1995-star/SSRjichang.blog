@@ -4,6 +4,7 @@ import PlanData from '../../components/tools/PlanData.astro';
 import PlanTable from '../../components/tools/PlanTable.astro';
 import CompareTool from '../../components/tools/CompareTool.astro';
 import CostCalculator from '../../components/tools/CostCalculator.astro';
+import VerifyNote from '../../components/VerifyNote.astro';
 ---
 
 <Page
@@ -16,6 +17,7 @@ import CostCalculator from '../../components/tools/CostCalculator.astro';
   toc={[['plan-table', '筛选表'], ['compare-tool', '横向比较'], ['cost-calculator', '成本计算'], ['my-plans', '录入自己的套餐'], ['read', '读表方法']]}
   related={[{ href: '/budget/', label: '预算匹配器' }, { href: '/subscription/', label: '订阅条件' }, { href: '/articles/how-to-compare-price-and-traffic/', label: '文章：价格与流量怎么比' }]}
 >
+  <VerifyNote compact />
   <PlanTable />
   <CompareTool />
   <CostCalculator />

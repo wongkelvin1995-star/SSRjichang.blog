@@ -3,6 +3,7 @@ import Page from '../../layouts/Page.astro';
 import Dossier from '../../components/Dossier.astro';
 import RowsTable from '../../components/RowsTable.astro';
 import { getStats } from '../../lib/stats.ts';
+import VerifyNote from '../../components/VerifyNote.astro';
 import { bestValuePerBrand, yearPacks, dataPacks } from '../../lib/insights.ts';
 const { ssList, airports } = await getStats();
 ---
@@ -32,6 +33,7 @@ const { ssList, airports } = await getStats();
   <p>一次性包“流量不过期”不代表服务永远存在，大额预付同样有风险。</p>
 
   <h2 id="list">逐家研究档案</h2>
+  <VerifyNote compact />
   <p class="fine">按站长指定顺序排列。链接为推广链接。</p>
   {ssList.map((a) => <Dossier airport={a} />)}
 

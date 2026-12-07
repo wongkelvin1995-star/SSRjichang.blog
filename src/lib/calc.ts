@@ -23,6 +23,9 @@ export interface PlanRow {
   limitations: string[];
   coupons: string[];
   suitableFor: string;
+  /** 核实摘要（来自统一核实数据）：价格与官网入口 */
+  vPrice?: 'verified' | 'stale' | 'unverified';
+  vSite?: 'verified' | 'stale' | 'unverified';
   /** true 表示读者在本机录入的条目，而非本站资料 */
   mine?: boolean;
 }

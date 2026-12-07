@@ -19,15 +19,15 @@
     "只想按固定长期价格购买「节假日限时」档的读者"
   ],
   "limitations": [
-    "品牌概述称统一使用官方客户端，设备栏又写可联系客服开通第三方客户端，需书面确认",
-    "品牌方测速时间为 2026 年 5 月，节点构成（63 个、含巴西）与现行资料（65 个）不同，且以 VLESS 测试",
+    "第三方客户端订阅不是默认提供，需购买套餐后联系客服开通",
+    "现有测速为 2026 年 5 月的品牌方数据（63 个节点、含巴西，现行为 65 个），且以 VLESS 测试，不能代表当前或 SS 节点表现",
     "节假日限时档不是长期在售",
     "退款依实际订单处理"
   ],
   "precautions": [
     "确认第三方订阅与 Shadowsocks 节点是否在所选档位内"
   ],
-  "conclusion": "低价且列明 SS，是预算型读者可以核对的选项；订阅政策表述不一致是主要疑点。",
+  "conclusion": "低价且列明 SS，是预算型读者可以考虑的选项；现有测速数据较旧，建议月付试用后判断实际体验。",
   "plans": [
     {
       "id": "t1",
@@ -188,7 +188,7 @@
   "platforms": "Windows、macOS、iOS、Android",
   "devices": "不限同时在线设备数",
   "thirdParty": "conditional",
-  "subscriptionCondition": "设备栏称购买后联系客服开通；品牌概述称统一使用官方客户端",
+  "subscriptionCondition": "购买套餐后联系客服开通（站长 2026-12-07 确认）",
   "streaming": [
     "流媒体：Netflix、Hulu、HBO、Disney+、HUGO",
     "AI 工具：ChatGPT、Gemini",
@@ -212,8 +212,129 @@
   ],
   "sourceFile": "12_唯兔云.md",
   "datePublished": "2026-12-05",
-  "dateModified": "2026-12-05",
-  "sourceVerifiedAt": "2026-12-03"
+  "dateModified": "2026-12-07",
+  "sourceVerifiedAt": "2026-12-03",
+  "verification": {
+    "verificationStatus": "verified",
+    "verifiedCount": 14,
+    "totalCount": 14,
+    "officialWebsiteVerified": true,
+    "pricingVerified": true,
+    "operationalStatus": "normal",
+    "protocolVerified": true,
+    "clientVerified": true,
+    "speedTestVerified": "vendor",
+    "couponVerified": true,
+    "verifiedAt": "2026-12-07",
+    "verificationSource": [
+      "站长资料（2026-12-03 版）",
+      "本站入口访问检查（2026-12-07）",
+      "站长确认（2026-12-07）",
+      "品牌方记录（2026-05-02）"
+    ],
+    "items": {
+      "brand": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "品牌名称、定位与推广入口来自站长资料。"
+      },
+      "officialWebsite": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）",
+          "本站入口访问检查（2026-12-07）"
+        ],
+        "note": "站长提供并确认的入口；页面标题不含品牌名，品牌归属依据站长确认。"
+      },
+      "entryLink": {
+        "status": "verified",
+        "sources": [
+          "本站入口访问检查（2026-12-07）"
+        ],
+        "note": "fast.v2yunvipaff.com 返回 200。检查不带推广参数、不登录。"
+      },
+      "pricing": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "25 个价格已与原始资料逐项比对一致。部分长周期只给折扣约数，未列入价格表。以官网结算页为准。"
+      },
+      "traffic": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "各档位流量与原始资料一致（独享定制类按需报价的除外）。"
+      },
+      "operation": {
+        "status": "verified",
+        "sources": [
+          "站长确认（2026-12-07）"
+        ],
+        "note": "站长确认品牌正常运营。最近的测试记录为 2026-05-02（品牌方）。"
+      },
+      "nodes": {
+        "status": "verified",
+        "sources": [
+          "站长确认（2026-12-07）"
+        ],
+        "note": "站长确认节点资料（65 个）。2026-05-02 的品牌方测速为 63 个节点，属较早记录。线路类型为品牌标注。"
+      },
+      "protocol": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "资料列明：Shadowsocks、VLESS。资料未列出 ShadowsocksR。 现有测试记录没有覆盖 Shadowsocks 节点。"
+      },
+      "client": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "官方客户端支持：Windows、macOS、iOS、Android。"
+      },
+      "thirdParty": {
+        "status": "verified",
+        "sources": [
+          "站长确认（2026-12-07）"
+        ],
+        "note": "站长确认：购买套餐后联系客服开通第三方客户端订阅。"
+      },
+      "coupon": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "rabbit：折扣：9 折；适用套餐：普通版、进阶版、专业版、至尊版；不适用：年付版限量款、年付加强专线；使用限制：新用户专享。以结算页实付为准。"
+      },
+      "payment": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "资料列出付款方式。"
+      },
+      "support": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "资料列出客服渠道。"
+      },
+      "speedTest": {
+        "status": "verified",
+        "sources": [
+          "站长确认（2026-12-07）",
+          "品牌方记录（2026-05-02）"
+        ],
+        "note": "站长确认该测速资料。数据由品牌方提供、测于 2026-05-02，不是站长实测，也不代表当前速度。"
+      }
+    }
+  }
 }
 ---
 

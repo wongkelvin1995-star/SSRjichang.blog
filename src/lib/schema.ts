@@ -34,7 +34,29 @@ const tier = z
     message: '一次性流量包只填 totalTrafficGB，周期档位只填 monthlyTrafficGB',
   });
 
+const vState = z.enum(['verified', 'stale', 'unverified']);
+const vItem = z.object({ status: vState, sources: z.array(z.string()), note: z.string().default('') });
+const itemKeys = ['brand', 'officialWebsite', 'entryLink', 'pricing', 'traffic', 'operation', 'nodes', 'protocol', 'client', 'thirdParty', 'coupon', 'payment', 'support', 'speedTest'] as const;
+
+/** 品牌资料核实：本站对资料在记录时获得确认的状态，不是第三方认证。 */
+const verification = z.object({
+  verificationStatus: z.enum(['verified', 'partial', 'pending']),
+  verifiedCount: z.number().int(),
+  totalCount: z.number().int(),
+  officialWebsiteVerified: z.boolean(),
+  pricingVerified: z.boolean(),
+  operationalStatus: z.enum(['normal', 'stale', 'unknown']),
+  protocolVerified: z.boolean(),
+  clientVerified: z.boolean(),
+  speedTestVerified: z.enum(['owner', 'vendor', 'none']),
+  couponVerified: z.boolean(),
+  verifiedAt: day,
+  verificationSource: z.array(z.string()).min(1),
+  items: z.object(Object.fromEntries(itemKeys.map((k) => [k, vItem])) as Record<(typeof itemKeys)[number], typeof vItem>),
+});
+
 export const airportSchema = z.object({
+  verification,
   name: z.string().min(1),
   nameEn: z.string().default(''),
   /** 站长指定的编辑推荐顺序 */

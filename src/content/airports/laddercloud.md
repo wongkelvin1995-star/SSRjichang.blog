@@ -192,8 +192,129 @@
   ],
   "sourceFile": "07_梯子云.md",
   "datePublished": "2026-12-05",
-  "dateModified": "2026-12-05",
-  "sourceVerifiedAt": "2026-12-03"
+  "dateModified": "2026-12-07",
+  "sourceVerifiedAt": "2026-12-03",
+  "verification": {
+    "verificationStatus": "verified",
+    "verifiedCount": 13,
+    "totalCount": 14,
+    "officialWebsiteVerified": true,
+    "pricingVerified": true,
+    "operationalStatus": "normal",
+    "protocolVerified": true,
+    "clientVerified": true,
+    "speedTestVerified": "owner",
+    "couponVerified": false,
+    "verifiedAt": "2026-12-07",
+    "verificationSource": [
+      "站长资料（2026-12-03 版）",
+      "本站入口访问检查（2026-12-07）",
+      "站长实测记录（2026-12-02）",
+      "站长确认（2026-12-07）"
+    ],
+    "items": {
+      "brand": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "品牌名称、定位与推广入口来自站长资料。"
+      },
+      "officialWebsite": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）",
+          "本站入口访问检查（2026-12-07）"
+        ],
+        "note": "站长提供并确认的入口；页面标题含品牌名“梯子云 线路检测”。"
+      },
+      "entryLink": {
+        "status": "verified",
+        "sources": [
+          "本站入口访问检查（2026-12-07）"
+        ],
+        "note": "tiziy01.ladderaff.com 返回 200。检查不带推广参数、不登录。"
+      },
+      "pricing": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "21 个价格已与原始资料逐项比对一致。部分长周期只给折扣约数，未列入价格表。以官网结算页为准。"
+      },
+      "traffic": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "各档位流量与原始资料一致（独享定制类按需报价的除外）。"
+      },
+      "operation": {
+        "status": "verified",
+        "sources": [
+          "站长实测记录（2026-12-02）",
+          "本站入口访问检查（2026-12-07）"
+        ],
+        "note": "最近一次站长记录为 2026-12-02，距核实日 5 天，入口可访问。"
+      },
+      "nodes": {
+        "status": "verified",
+        "sources": [
+          "站长确认（2026-12-07）"
+        ],
+        "note": "站长确认节点资料：50 个节点。2026-12-02 下午实测图可识别 49 个，各地区分布与资料不完全相同。线路类型为品牌标注。"
+      },
+      "protocol": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "资料列明：VLESS。资料未列出 ShadowsocksR。"
+      },
+      "client": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "官方客户端支持：Windows、macOS、Android、iOS（官方自研客户端）。"
+      },
+      "thirdParty": {
+        "status": "verified",
+        "sources": [
+          "站长确认（2026-12-07）"
+        ],
+        "note": "站长确认：购买套餐后联系客服开通第三方客户端订阅。"
+      },
+      "coupon": {
+        "status": "unverified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "优惠码 tzy888：折扣比例与适用范围资料未注明。"
+      },
+      "payment": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "资料列出付款方式。"
+      },
+      "support": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "资料列出客服渠道。"
+      },
+      "speedTest": {
+        "status": "verified",
+        "sources": [
+          "站长实测记录（2026-12-02）"
+        ],
+        "note": "站长实测 · 已记录 1 条；最近 2026-12-02。仅反映当时条件。"
+      }
+    }
+  }
 }
 ---
 

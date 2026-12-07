@@ -1,6 +1,6 @@
 ---
 import { getAirports, toRows } from '../../lib/airports.ts';
-import { columns, rowHtml, groupTiers, applyFilters } from '../../lib/table.ts';
+import { columns, rowsHtml, groupTiers, applyFilters } from '../../lib/table.ts';
 interface Props { ss?: boolean }
 const { ss = false } = Astro.props;
 const tiers = groupTiers(toRows(await getAirports()));
@@ -30,7 +30,7 @@ const initial = applyFilters(tiers, { maxMonthly: null, minTraffic: null, cycle:
   <div class="table-scroll tall" tabindex="0" role="region" aria-label="套餐比较表，可左右滚动">
     <table class="wide">
       <thead><tr>{columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
-      <tbody id="plan-body" set:html={initial.map(rowHtml).join('')}></tbody>
+      <tbody id="plan-body" set:html={rowsHtml(initial)}></tbody>
     </table>
   </div>
   <p class="fine">同一行的价格对应同一份流量。“年付折算月均”是年付总价除以 12，并不代表可以按月支付。每 GB 成本按该周期实付价除以周期总流量计算，未计优惠码。价格以站长提供的 2026-12-03 版资料为准，请以结算页为最终依据。</p>
@@ -38,7 +38,7 @@ const initial = applyFilters(tiers, { maxMonthly: null, minTraffic: null, cycle:
 
 <script>
   import { allRows, numberOrNull, CHANGED } from '../../lib/store.ts';
-  import { rowHtml, groupTiers, applyFilters, columns, type Filters } from '../../lib/table.ts';
+  import { rowsHtml, groupTiers, applyFilters, columns, type Filters } from '../../lib/table.ts';
 
   const form = document.getElementById('filter-form') as HTMLFormElement;
   const body = document.getElementById('plan-body')!;
@@ -53,7 +53,7 @@ const initial = applyFilters(tiers, { maxMonthly: null, minTraffic: null, cycle:
     const all = groupTiers(allRows());
     const shown = applyFilters(all, filters);
     body.innerHTML = shown.length
-      ? shown.map(rowHtml).join('')
+      ? rowsHtml(shown)
       : `<tr><td colspan="${columns.length}">没有档位同时满足当前条件。${filters.ssr ? '目前本站收录的机场资料均未列明 ShadowsocksR。' : ''}</td></tr>`;
     count.textContent = `显示 ${shown.length} / ${all.length} 个档位`;
   }

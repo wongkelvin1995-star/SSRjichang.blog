@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { badge } from '../lib/verify.ts';
 interface Props { record: CollectionEntry<'tests'>; level?: 2 | 3 }
 const { record, level = 2 } = Astro.props;
 const t = record.data;
@@ -9,7 +10,7 @@ const origin = { owner: '站长提供的测试记录', vendor: '机场品牌方�
 
 <article class="record" id={record.id}>
   <H>{t.title}</H>
-  <p><span class="tag">{origin}</span><span class="tag">{t.sortDate}</span></p>
+  <p>{t.origin === 'owner' && <Fragment set:html={badge('verified', '站长实测 · 已记录', 'gauge')} />} <span class="tag">{origin}</span><span class="tag">{t.sortDate}</span></p>
   <dl class="facts">
     <div><dt>测试时间</dt><dd>{t.testedAt}</dd></div>
     <div><dt>时区</dt><dd>{t.timezone}</dd></div>

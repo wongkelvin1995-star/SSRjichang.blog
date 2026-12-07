@@ -184,8 +184,131 @@
   ],
   "sourceFile": "08_飞V.md",
   "datePublished": "2026-12-05",
-  "dateModified": "2026-12-05",
-  "sourceVerifiedAt": "2026-12-03"
+  "dateModified": "2026-12-07",
+  "sourceVerifiedAt": "2026-12-03",
+  "verification": {
+    "verificationStatus": "verified",
+    "verifiedCount": 13,
+    "totalCount": 14,
+    "officialWebsiteVerified": true,
+    "pricingVerified": true,
+    "operationalStatus": "normal",
+    "protocolVerified": true,
+    "clientVerified": true,
+    "speedTestVerified": "owner",
+    "couponVerified": true,
+    "verifiedAt": "2026-12-07",
+    "verificationSource": [
+      "站长资料（2026-12-03 版）",
+      "站长确认的官网域名",
+      "本站入口访问检查（2026-12-07）",
+      "站长实测记录（2026-12-02）",
+      "站长确认（2026-12-07）",
+      "站长实测记录（2026-11-10）"
+    ],
+    "items": {
+      "brand": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "品牌名称、定位与推广入口来自站长资料。"
+      },
+      "officialWebsite": {
+        "status": "verified",
+        "sources": [
+          "站长确认的官网域名",
+          "本站入口访问检查（2026-12-07）"
+        ],
+        "note": "站长确认的官网 flyv.site；页面标题含品牌名“飞V官网 - 稳定专线机场推荐，IEPL高速机场 | FlyV”。"
+      },
+      "entryLink": {
+        "status": "verified",
+        "sources": [
+          "本站入口访问检查（2026-12-07）"
+        ],
+        "note": "varnexa.flyvaff.com 返回 200。检查不带推广参数、不登录。"
+      },
+      "pricing": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "9 个价格已与原始资料逐项比对一致。部分长周期只给折扣约数，未列入价格表。以官网结算页为准。"
+      },
+      "traffic": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "各档位流量与原始资料一致（独享定制类按需报价的除外）。"
+      },
+      "operation": {
+        "status": "verified",
+        "sources": [
+          "站长实测记录（2026-12-02）",
+          "本站入口访问检查（2026-12-07）"
+        ],
+        "note": "最近一次站长记录为 2026-12-02，距核实日 5 天，入口可访问。"
+      },
+      "nodes": {
+        "status": "verified",
+        "sources": [
+          "站长实测记录（2026-12-02）",
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "实测图节点总数 60 与资料一致。线路类型（IEPL/IPLC 等）为品牌标注，未经独立核验。"
+      },
+      "protocol": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "资料列明：Shadowsocks。资料未列出 ShadowsocksR。 现有测试记录没有覆盖 Shadowsocks 节点。"
+      },
+      "client": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "官方客户端支持：Windows、macOS、Android、iOS。"
+      },
+      "thirdParty": {
+        "status": "verified",
+        "sources": [
+          "站长确认（2026-12-07）"
+        ],
+        "note": "站长确认：购买套餐后联系客服开通第三方客户端订阅。"
+      },
+      "coupon": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "fly20：折扣：8 折（例如入门方案月付折后约 ¥20）；适用套餐：入门、进阶、高端、商业四档周期套餐（含长周期）；不适用：年付标准轻量版、不限时流量包、独享黄金专线；使用限制：新用户首单专享，每个账号限用一次。以结算页实付为准。"
+      },
+      "payment": {
+        "status": "unverified",
+        "sources": [],
+        "note": "资料未列出付款方式。"
+      },
+      "support": {
+        "status": "verified",
+        "sources": [
+          "站长资料（2026-12-03 版）"
+        ],
+        "note": "资料列出客服渠道。"
+      },
+      "speedTest": {
+        "status": "verified",
+        "sources": [
+          "站长实测记录（2026-12-02）",
+          "站长实测记录（2026-11-10）"
+        ],
+        "note": "站长实测 · 已记录 2 条；最近 2026-12-02。仅反映当时条件。"
+      }
+    }
+  }
 }
 ---
 

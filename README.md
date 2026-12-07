@@ -24,7 +24,10 @@ npm run build
 | `npm run preview` | 预览 dist（搜索功能需先构建） |
 | `npm test` | 成本、匹配与筛选逻辑的单元测试 |
 | `npm run check` | 类型检查 |
-| `node scripts/import-airports.mjs` | 从原始 MD 重新生成机场与测试数据 |
+| `node scripts/import-airports.mjs` | 从原始 MD 重新生成机场与测试数据（含 14 项核实状态） |
+| `npm run check:links` | 重新做官网入口只读检查，更新 `data/link-checks.json` |
+| `npm run audit:verification` | 构建后检查各页面核实状态是否与数据一致 |
+| `npm run report:verification` | 生成 `docs/verification-report.md` |
 | `npm run audit:seo` | 审计构建产物并写出 SEO 报告 |
 | `npm run keywords` | 生成 200 词映射表 |
 | `npm run og` | 重新生成分享图 |
@@ -57,3 +60,14 @@ npm run build
 ## 文档
 
 见 `docs/`：关键词映射、资料校验、协议核实、编辑政策、推荐方法、年度更新、内容清单、SEO / UI / 构建验收与部署指南。
+
+## 品牌资料核实流程
+
+每家机场有 14 项核实状态（已核实 / 待更新 / 待核实），由 `scripts/verification-rules.mjs` 根据原始资料、测试记录与入口检查结果推导，人工判断只写在 `src/data/editorial/verification.mjs` 并必须写明理由。核实日期是 `import-airports.mjs` 里的 `VERIFIED_AT`，只有完成新一轮核实后才改，构建与页面刷新都不会改变它。
+
+1. `npm run check:links`（真实重查入口）
+2. 修改 `VERIFIED_AT` 与 `SOURCE_DATE`（如有新版 MD）
+3. `node scripts/import-airports.mjs`，`npm run build`，`npm run audit:verification`
+4. `npm run report:verification`，并在 `src/data/updates.ts` 记录
+
+构建时若核实日期超过 30 天会提示重新核实。核实标识由本站自行标注，不得描述为第三方认证。

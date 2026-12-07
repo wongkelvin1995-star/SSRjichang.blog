@@ -4,11 +4,13 @@ import { classify, protocolList, entryPrices } from '../lib/airports.ts';
 import { monthlyEquivalent, supportLabel, thirdPartyLabel, yuan, gb } from '../lib/calc.ts';
 import { formatDate } from '../data/site.ts';
 import AirportLink from './AirportLink.astro';
+import VerifyBadges from './VerifyBadges.astro';
 
-interface Props { airport: Airport }
-const { airport } = Astro.props;
+interface Props { airport: Airport; /** 精简版：保留理由、适合与限制要点、核心资料和结论 */ compact?: boolean }
+const { airport, compact = false } = Astro.props;
 const a = airport.data;
 const entry = entryPrices(airport);
+const separate = !!a.registerUrl && new URL(a.website).host !== new URL(a.registerUrl).host;
 ---
 
 <article class="dossier" id={`dossier-${airport.id}`}>
@@ -17,8 +19,22 @@ const entry = entryPrices(airport);
     <div>
       <h3 class="brand">{a.name}{a.nameEn && <small class="fine">　{a.nameEn}</small>}</h3>
       <span class="tag">{classify(a)}</span>
+      <p style="margin:6px 0 0"><VerifyBadges airport={airport} count /></p>
     </div>
   </header>
+  {compact ? (
+    <>
+      <p>{a.whyIncluded}</p>
+      <p><strong>适合：</strong>{a.suitableFor[0]}<br /><strong>主要限制：</strong>{a.limitations[0]}</p>
+      <dl class="facts">
+        <div><dt>最低月付套餐</dt><dd>{entry.month ? `${yuan(entry.month.price)}／${gb(entry.month.monthlyTrafficGB)}（${entry.month.plan}）` : '无普通月付档'}</dd></div>
+        <div><dt>年付折算月均价起</dt><dd>{entry.year ? `${yuan(monthlyEquivalent(entry.year.price, 'year'))}（年付 ${yuan(entry.year.price)}，${gb(entry.year.monthlyTrafficGB)}/月）` : '资料未列年付价'}</dd></div>
+        <div><dt>支持协议</dt><dd>{protocolList(a).join('、') || '资料未提供'}</dd></div>
+        <div><dt>订阅获取条件</dt><dd>{thirdPartyLabel[a.thirdParty]}：{a.subscriptionCondition}</dd></div>
+      </dl>
+      <p><strong>研究结论：</strong>{a.conclusion}</p>
+    </>
+  ) : (<>
   <h4>为什么将它纳入年度研究？</h4>
   <p>{a.whyIncluded}</p>
   <h4>适合什么人？</h4>
@@ -26,6 +42,7 @@ const entry = entryPrices(airport);
   <h4>有哪些限制？</h4>
   <ul>{[...a.limitations, ...a.notSuitableFor.map((s) => `可能不适合：${s}`)].map((s) => <li>{s}</li>)}</ul>
   <h4>核心资料</h4>
+  <p class="fine" style="margin:0 0 6px">核实日期 {formatDate(a.verification.verifiedAt)}，<a href={`/airports/${airport.id}/#verification`}>查看核实明细</a>。</p>
   <dl class="facts">
     <div><dt>最低月付套餐</dt><dd>{entry.month ? `${yuan(entry.month.price)}／${gb(entry.month.monthlyTrafficGB)}（${entry.month.plan}）` : '无普通月付档'}</dd></div>
     <div><dt>年付折算月均价起</dt><dd>{entry.year ? `${yuan(monthlyEquivalent(entry.year.price, 'year'))}（年付 ${yuan(entry.year.price)}，${gb(entry.year.monthlyTrafficGB)}/月，${entry.year.plan}）` : '资料未列年付价'}</dd></div>
@@ -37,10 +54,11 @@ const entry = entryPrices(airport);
     <div><dt>官方客户端支持</dt><dd>{a.platforms || '资料未提供'}</dd></div>
   </dl>
   <div class="verdict"><p class="verdict-title">研究结论</p><p>{a.conclusion}</p></div>
+  </>)}
   <div class="links">
     <a href={`/airports/${airport.id}/`}>阅读完整品牌研究档案</a>
     <a href={`/airports/${airport.id}/#plans`}>查看套餐价格</a>
     <AirportLink airport={airport} />
   </div>
-  <p class="fine">资料更新于 {formatDate(a.dateModified)}。{a.affiliate && '官网链接按推广链接处理。'}</p>
+  <p class="fine">资料更新于 {formatDate(a.dateModified)}。{a.affiliate && (separate ? '注册入口为推广链接。' : '官网链接按推广链接处理。')}</p>
 </article>

@@ -1,0 +1,10 @@
+---
+import { verifyDisclaimer } from '../lib/verify.ts';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+
+<p class:list={['vnote', { compact }]}>
+  {verifyDisclaimer}
+  <span class="vnote-more">核实标识由本站自行标注，不是第三方机构认证。机场注册链接为推广链接，站长可能从中获得收益，详见<a href="/about/#disclosure">商业推广披露</a>。</span>
+</p>

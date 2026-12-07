@@ -1,0 +1,9 @@
+---
+import type { Airport } from '../lib/airports.ts';
+import { summaryHtml, countChip } from '../lib/verify.ts';
+interface Props { airport: Airport; count?: boolean }
+const { airport, count = false } = Astro.props;
+const v = airport.data.verification;
+---
+
+<span class="vrow"><Fragment set:html={(count ? countChip(v) : '') + summaryHtml(v)} /></span>
