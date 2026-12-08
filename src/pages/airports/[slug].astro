@@ -34,7 +34,7 @@ const others = (await getAirports()).filter((x) => x.id !== airport.id && x.data
 <Page
   title={title}
   description={description}
-  h1={`${a.name}${a.nameEn && a.nameEn !== a.name ? `（${a.nameEn}）` : ''}研究档案`}
+  h1={`${a.name}${a.nameEn && a.nameEn !== a.name && !a.nameEn.includes('/') ? `（${a.nameEn}）` : ''}研究档案`}
   kicker="机场研究"
   standfirst={a.intro}
   isArticle
@@ -93,7 +93,7 @@ const others = (await getAirports()).filter((x) => x.id !== airport.id && x.data
   <h2 id="subscription">订阅获取条件与客户端</h2>
   <p><strong>第三方订阅：{thirdPartyLabel[a.thirdParty]}。</strong>{a.subscriptionCondition}</p>
   <dl class="facts">
-    <div><dt>官方客户端支持系统</dt><dd>{a.platforms || '资料未提供'}</dd></div>
+    <div><dt>官方客户端支持系统</dt><dd>{a.platforms || '支持（系统清单未提供）'}</dd></div>
     <div><dt>设备数</dt><dd>{a.devices || '资料未提供'}</dd></div>
   </dl>
   <p class="fine">另需注意：2026 年 11 月 6 日的公告曾称暂停直接提供第三方订阅链接，详见<a href="/subscription/#notice">订阅政策说明</a>。订阅链接请勿外传。</p>

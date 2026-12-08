@@ -1,6 +1,14 @@
 /** 真实更新日志：只记录实际发生的变更。新增条目写在最前面。 */
 export const updates: { date: string; type: string; items: { text: string; href?: string }[] }[] = [
   {
+    date: '2026-12-08',
+    type: '推荐顺序调整',
+    items: [
+      { text: '按站长指定调整编辑推荐顺序（非测速排名）。', href: '/#dossiers' },
+      { text: '机场卡片协议与客户端字段改为直接标注支持，补全灵动云客户端系统清单。', href: '/airports/lingdongyun/' },
+    ],
+  },
+  {
     date: '2026-12-07',
     type: '资料核实升级',
     items: [

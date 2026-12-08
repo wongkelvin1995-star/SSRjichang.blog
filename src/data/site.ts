@@ -9,7 +9,7 @@ export const site = {
   lang: 'zh-CN',
   contentYear: 2026,
   datePublished: '2026-12-05',
-  dateModified: '2026-12-07',
+  dateModified: '2026-12-08',
   /** 最近一次人工核对站内事实内容的日期 */
   lastVerifiedAt: '2026-12-07',
   /** 最近一次访问并核对外部技术来源的日期 */

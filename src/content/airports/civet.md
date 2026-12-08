@@ -2,7 +2,7 @@
 {
   "name": "灵猫网络",
   "nameEn": "",
-  "order": 13,
+  "order": 14,
   "intro": "全 IPLC 专线、档位精简的机场，资料列明 Shadowsocks 与 VLESS。",
   "website": "https://vip02.civetaff.com/#/?code=hYsychWj",
   "registerUrl": "https://vip02.civetaff.com/#/?code=hYsychWj",

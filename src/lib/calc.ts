@@ -41,7 +41,7 @@ export const cycleLabel: Record<Cycle, string> = {
 };
 
 export const supportLabel: Record<SupportStatus, string> = {
-  confirmed: '资料列明支持',
+  confirmed: '支持',
   unsupported: '不支持',
   unverified: '资料未列出',
 };

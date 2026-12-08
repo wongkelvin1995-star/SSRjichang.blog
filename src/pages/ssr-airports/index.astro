@@ -39,7 +39,7 @@ const { airports, ssrList, ssList } = await getStats();
   <h2 id="status">各家协议状态一览</h2>
   <div class="table-scroll"><table>
     <thead><tr><th scope="col">机场</th><th scope="col">ShadowsocksR</th><th scope="col">Shadowsocks</th><th scope="col">其他协议</th></tr></thead>
-    <tbody>{airports.map((a) => <tr><th scope="row"><a href={`/airports/${a.id}/`}>{a.data.name}</a></th><td>{a.data.ssr.status === 'confirmed' ? '资料列明支持' : '资料未列出'}</td><td>{a.data.ss.status === 'confirmed' ? '资料列明支持' : '资料未列出'}</td><td>{a.data.otherProtocols.join('、') || '—'}</td></tr>)}</tbody>
+    <tbody>{airports.map((a) => <tr><th scope="row"><a href={`/airports/${a.id}/`}>{a.data.name}</a></th><td>{a.data.ssr.status === 'confirmed' ? '支持' : '资料未列出'}</td><td>{a.data.ss.status === 'confirmed' ? '支持' : '资料未列出'}</td><td>{a.data.otherProtocols.join('、') || '—'}</td></tr>)}</tbody>
   </table></div>
   <p class="fine">“资料未列出”表示没有依据，不等同于服务商书面声明不支持。</p>
 </Page>

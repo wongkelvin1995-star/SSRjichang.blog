@@ -2,7 +2,7 @@
 {
   "name": "梯子云",
   "nameEn": "LadderCloud",
-  "order": 7,
+  "order": 9,
   "intro": "按档位区分线路等级的机场，资料列明协议为 VLESS。",
   "website": "https://tiziy01.ladderaff.com/#/?code=LGBPYVFE",
   "registerUrl": "https://tiziy01.ladderaff.com/#/?code=LGBPYVFE",

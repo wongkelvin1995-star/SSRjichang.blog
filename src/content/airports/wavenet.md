@@ -2,7 +2,7 @@
 {
   "name": "浪网",
   "nameEn": "WaveNet",
-  "order": 9,
+  "order": 7,
   "intro": "企业级 IEPL 专线、大流量档位的机场，资料列明协议为 VLESS。",
   "website": "https://varnexa.wavenetaff.com/#/?code=FYTbyfNp",
   "registerUrl": "https://varnexa.wavenetaff.com/#/?code=FYTbyfNp",

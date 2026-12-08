@@ -2,7 +2,7 @@
 {
   "name": "飞V",
   "nameEn": "FlyV",
-  "order": 8,
+  "order": 6,
   "intro": "以专线线路和官方客户端为主的机场，资料列明协议为 Shadowsocks。",
   "website": "https://flyv.site",
   "registerUrl": "https://varnexa.flyvaff.com/#/?code=l8EXSlJz",
@@ -148,7 +148,7 @@
   ],
   "nodes": {
     "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60个节点",
-    "detail": ""
+    "detail": "香港 20、台湾 10、日本 10、新加坡 10、美国 10"
   },
   "lineTypes": "香港：IEPL 专线 x20节点；台湾：IEPL 专线 x10节点；日本：IPLC / IEPL 专线 x10节点；新加坡：IPLC / IEPL 专线 x10节点；美国：BGP 直连优化 x10节点",
   "ss": {

@@ -2,7 +2,7 @@
 {
   "name": "唯兔云",
   "nameEn": "OnlyRabbit",
-  "order": 12,
+  "order": 13,
   "intro": "低价入门、多地区节点的专线机场，资料列明 VLESS 与 Shadowsocks。",
   "website": "https://fast.v2yunvipaff.com/#/?code=5K47xDoS",
   "registerUrl": "https://fast.v2yunvipaff.com/#/?code=5K47xDoS",

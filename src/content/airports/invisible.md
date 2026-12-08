@@ -2,7 +2,7 @@
 {
   "name": "隐形人",
   "nameEn": "Invisible Network",
-  "order": 6,
+  "order": 8,
   "intro": "全节点 IEPL 专线、档位跨度大的机场，资料列明协议为 VLESS（配合 TLS / REALITY）。",
   "website": "https://varnexa.invisibleaff.com/#/?code=ZpUDThgK",
   "registerUrl": "https://varnexa.invisibleaff.com/#/?code=ZpUDThgK",

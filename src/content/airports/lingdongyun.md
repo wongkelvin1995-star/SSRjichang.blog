@@ -1,7 +1,7 @@
 ---
 {
   "name": "灵动云",
-  "nameEn": "",
+  "nameEn": "LingDongYun / LingDong Cloud",
   "order": 1,
   "intro": "以 IEPL 专线与官方客户端为主要特点的机场，资料列明协议为 Shadowsocks，套餐跨度从年付小包到独享定制。",
   "website": "https://varnexa.lingdongaff.com/#/?code=kvkETGFJ",
@@ -180,7 +180,7 @@
     "evidence": "站长提供的机场资料协议栏未列出 ShadowsocksR"
   },
   "otherProtocols": [],
-  "platforms": "",
+  "platforms": "Windows、macOS、Android、iOS",
   "devices": "不限同时在线设备数",
   "thirdParty": "conditional",
   "subscriptionCondition": "需联系客服申请；品牌概述称面向符合条件的高流量套餐",

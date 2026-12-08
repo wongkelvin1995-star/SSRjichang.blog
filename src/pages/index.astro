@@ -17,9 +17,9 @@ const { airports, ssList, ssrList, tests, articles, faqStats } = await getStats(
 const total = airports.length;
 const faqs = faqGroups(faqStats).flatMap((g) => g.items);
 const homeFaq = [0, 4, 7, 8, 15, 35].map((i) => faqs[i]);
-const featured = ssList.slice(0, 3);
+const featured = airports.slice(0, 3);
 // 其余机场按站长指定顺序以精简档案全部列出
-const others = airports.filter((a) => !featured.includes(a));
+const others = airports.slice(3);
 ---
 
 <Base title={homeSeo.title} description={homeSeo.description} schema={[websiteLd(homeSeo.description)]}>
@@ -143,7 +143,7 @@ const others = airports.filter((a) => !featured.includes(a));
     </section>
 
     <section class="band wrap" id="dossiers">
-      <div class="band-head"><h2>品牌研究档案</h2><p>全部 {total} 家。前三家（编辑顺序靠前且列明 SS）为完整档案，其余 {others.length} 家按站长指定顺序列出精简档案。</p></div>
+      <div class="band-head"><h2>品牌研究档案</h2><p>全部 {total} 家。按站长指定的编辑推荐顺序排列（不是测速排名）：前三家为完整档案，其余 {others.length} 家为精简档案。</p></div>
       <div class="band-body">
         <p class="dossier-index">
           {[...featured, ...others].map((a) => <a href={`#dossier-${a.id}`}>{a.data.name}</a>)}

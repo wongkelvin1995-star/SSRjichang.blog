@@ -2,7 +2,7 @@
 {
   "name": "全球云",
   "nameEn": "",
-  "order": 14,
+  "order": 12,
   "intro": "大流量档位机场，BGP 智能优化加专线出口，资料列明 VLESS 与 Shadowsocks。",
   "website": "https://n3oplhjnm.quanqiugttt1.club/#/?code=DY5IJGU0",
   "registerUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=DY5IJGU0",

@@ -7,6 +7,7 @@
  */
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import editorial from '../src/data/editorial/airports.mjs';
+import ranking from '../src/data/editorial/ranking.mjs';
 import verificationOverrides, { approvedRedirects, operatingConfirmed } from '../src/data/editorial/verification.mjs';
 import { buildVerification } from './verification-rules.mjs';
 
@@ -171,8 +172,8 @@ for (const file of files) {
 
   const airportData = {
     name,
-    nameEn: kv(basic, '英文名').replace(/^—$/, ''),
-    order: Number(no),
+    nameEn: (kv(basic, '英文名') || kv(basic, '英文品牌')).replace(/^—$/, ''),
+    order: ranking.indexOf(ed.slug) + 1 || (() => { throw new Error(`${ed.slug} 未列入 ranking.mjs`); })(),
     intro: ed.intro,
     website: ed.officialSite || official || aff,
     registerUrl: aff,
@@ -188,12 +189,12 @@ for (const file of files) {
     planNotes: notes,
     trafficRules: clean(s['四']),
     coupons: coupon ? [{ code: coupon, note: couponNote || '折扣与适用范围资料未注明，以结算页为准' }] : [],
-    nodes: { regions: kv(s['二'], '节点地区'), detail: kv(s['二'], '各地区节点数') },
+    nodes: { regions: kv(s['二'], '节点地区'), detail: kv(s['二'], '各地区节点数') || [...block(s['二'], '各地区线路类型').matchAll(/([\u4e00-\u9fff]+)：[^；]*?x(\d+)节点/g)].map((m) => `${m[1]} ${m[2]}`).join('、') },
     lineTypes: block(s['二'], '线路类型') || block(s['二'], '各地区线路类型'),
     ss: proto('Shadowsocks', 'Shadowsocks'),
     ssr: proto('ShadowsocksR', 'ShadowsocksR'),
     otherProtocols: protocols.filter((p) => p !== 'Shadowsocks' && p !== 'ShadowsocksR'),
-    platforms: kv(s['五'], '支持系统') || kv(s['一'], '支持系统'),
+    platforms: kv(s['五'], '支持系统') || kv(s['一'], '支持系统') || text.match(/支持\s*([A-Za-z、]+?)\s*四大平台/)?.[1] || '',
     devices: kv(s['五'], '设备数'),
     thirdParty: ed.thirdParty,
     subscriptionCondition: ed.thirdPartyNote,
